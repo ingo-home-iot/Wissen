@@ -316,6 +316,8 @@ def mount_mcp(app: FastAPI, ops: SimpleNamespace) -> None:
             return {"content": [_text(f"{detail} (status {exc.status_code})")], "isError": True}
         except (TypeError, ValueError) as exc:        # wrong kind of argument
             return {"content": [_text(f"invalid arguments: {exc}")], "isError": True}
+        if spec["write"]:                   # open pages reload (reading tools stay quiet)
+            app.state.changes.notify(*(("inbox", "docs") if "inbox" in name else ("docs",)))
         content = result if isinstance(result, list) and result and isinstance(result[0], dict) and "type" in result[0] \
             else [_text(result)]
         return {"content": content, "isError": False}

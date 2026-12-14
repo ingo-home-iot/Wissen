@@ -264,8 +264,176 @@ const I18N = {
     "ed.saved": "Gespeichert",
     "ed.saving": "Speichert …",
     "ed.discard": "Die ungespeicherten Änderungen verwerfen?",
+    "live.changed": "Diese Seite wurde inzwischen anderswo geändert.",
+    "live.gone": "Diese Seite wurde inzwischen anderswo verschoben oder gelöscht.",
     "page.chartError": "Das Diagramm lässt sich nicht zeichnen – hier sein Text.",
     "page.chartZoom": "Antippen: volle Größe oder wieder an die Breite angepasst",
+    "ord.title": "Aufstellungen aus Ordnung!",
+    "ord.hint": "Ein Codeblock ```ordnung mit der Zeile „mappe: Name“ zeigt die Aufstellung einer Mappe aus Ordnung! – live, mit den Rechten der Person, die die Seite liest (gleicher Benutzername in beiden Apps). Den Schlüssel legst du in Ordnung! unter Einstellungen → Verbindungen an, mit dem Recht „Andere App“. Er bleibt auf diesem Server.",
+    "ord.url": "Adresse",
+    "ord.link": "Adresse für Links (falls anders)",
+    "ord.token": "Schlüssel",
+    "ord.ok": "Verbunden – du siehst dort {n} Mappen.",
+    "ord.noMappe": "Im Ordnung!-Block fehlt die Mappe (Zeile „mappe: …“).",
+    "ord.loading": "Aufstellung „{name}“ wird aus Ordnung! geholt …",
+    "ord.failed": "Die Aufstellung „{name}“ lässt sich nicht aus Ordnung! holen:",
+    "ord.empty": "In dieser Mappe liegt nichts (oder nichts, was du sehen darfst).",
+    "ord.date": "Datum",
+    "ord.doc": "Dokument",
+    "ord.sum": "Summe",
+    "ord.sumOf": "Summe ({n} von {m} mit Betrag)",
+    "ord.caption": "Mappe „{name}“ aus {src} · {n} Dokumente · Stand {when}",
+    "ord.caption1": "Mappe „{name}“ aus {src} · 1 Dokument · Stand {when}",
+    "ord.with": "nur mit „{tag}“",
+    "ord.without": "nur ohne „{tag}“",
+    "ord.editHint": "Werte anklicken zum Ändern",
+    "ord.editTip": "Anklicken, neuen Wert eingeben, Enter speichert in Ordnung!, Esc bricht ab",
+    "ord.saved": "{field} von „{doc}“ ist jetzt {value} – in Ordnung! gespeichert.",
+    "ord.emptyValue": "leer",
+    "ord.undo": "Rückgängig",
+    "ord.undone": "Zurückgenommen – in Ordnung! steht wieder der Wert von vorher.",
+    "ord.undoneN": "Zurückgenommen – in Ordnung! stehen wieder die {n} Werte von vorher.",
+    "ord.undoneSome": "Zurückgenommen: {n} von {all}. Die übrigen wurden inzwischen woanders geändert und bleiben, wie sie sind.",
+    "err.nothing to take back": "Es gibt keine Änderung, die sich zurücknehmen lässt.",
+    "err.page too long for the AI": "Die Seite ist zu lang für die KI.",
+    "err.page changed meanwhile": "Die Seite wurde inzwischen geändert – bitte den Auftrag neu ausführen.",
+    "kt.btn": "KI",
+    "kt.tip": "Der KI sagen, was sie mit dieser Seite tun soll",
+    "kt.tipPdf": "Der KI eine Frage zu diesem Dokument stellen",
+    "kt.title": "KI-Auftrag: {title}",
+    "kt.titlePdf": "Frage an die KI: {title}",
+    "kt.intro": "Schreib in eigenen Worten, was die KI tun soll – etwa „Rechtschreibung prüfen“, „fasse zusammen“ oder „setze den Betrag der Rechnung vom März auf 120 €“. Die KI macht einen Vorschlag. Gespeichert wird erst, wenn du ihn übernimmst.",
+    "kt.introRead": "Du darfst diese Seite nur lesen: Die KI beantwortet Fragen dazu, ändern kann sie nichts.",
+    "kt.introPdf": "Ein PDF ändert die KI nicht – sie beantwortet nur Fragen zu seinem Inhalt.",
+    "kt.ph": "Was soll die KI tun?",
+    "kt.phPdf": "Was möchtest du wissen?",
+    "kt.keys": "⌘/Strg + Enter führt aus",
+    "kt.go": "Ausführen",
+    "kt.busy": "Die KI arbeitet …",
+    "kt.textHead": "Seitentext ändern",
+    "kt.legend": "Rot: fällt weg · Grün: kommt dazu",
+    "kt.fieldsHead": "Werte in Ordnung! ändern",
+    "kt.field": "Feld",
+    "kt.before": "Vorher",
+    "kt.after": "Nachher",
+    "kt.take": "Übernehmen",
+    "kt.undoHint": "Ordnung! merkt sich keine früheren Werte. Wissen! hebt sie auf: Nach dem Übernehmen kannst du die Änderung mit „Rückgängig“ zurücknehmen.",
+    "kt.missing": "Nicht gelesen (Ordnung! nicht erreichbar oder Mappe unbekannt): {names}",
+    "kt.nothing": "Die KI schlägt keine Änderung vor.",
+    "kt.cost": "{model}, {cost}",
+    "kt.apply": "Übernehmen",
+    "kt.noneChosen": "Nichts ausgewählt.",
+    "kt.savedText": "Seite gespeichert (die vorige Fassung steht in den Versionen).",
+    "kt.savedField": "Ein Wert in Ordnung! geändert.",
+    "kt.savedFields": "{n} Werte in Ordnung! geändert.",
+    "err.Ordnung! is not set up": "Ordnung! ist noch nicht verbunden (Einstellungen → Verbindungen).",
+    "err.only a signed-in person can read from Ordnung!": "Nur angemeldete Personen sehen Aufstellungen aus Ordnung!.",
+    "err.Ordnung! refused the key": "Ordnung! lehnt den Schlüssel ab – ist er noch gültig?",
+    "err.no such Mappe in Ordnung! (or not visible to you)": "Diese Mappe gibt es in Ordnung! nicht – oder du darfst sie dort nicht sehen.",
+    "err.Ordnung! cannot be reached": "Ordnung! ist gerade nicht erreichbar.",
+    "fr.title": "Fristen & Verträge",
+    "fr.short": "Fristen",
+    "fr.open": "Fristen & Verträge",
+    "fr.page": "Hier siehst du, wann etwas zu tun ist – kündigen, zahlen, eine Garantie nutzen – und welche Verträge und Versicherungen es gibt, mit dem, was sie im Jahr kosten. Die Angaben stehen an den Dokumenten in Ordnung!; hier werden sie zusammengestellt. Du siehst nur, was du in Ordnung! lesen darfst.",
+    "fr.help": "So funktioniert das",
+    "fr.help.1": "Ein Vertrag wird an einem Dokument erfasst – am besten am Versicherungsschein oder an der letzten Beitragsrechnung. Unter „Versicherungen“, „Kommunikation“ und „Energie & Wasser“ steht bei jedem passenden Ordner ohne Angaben der Knopf „Erfassen …“, bei einem erfassten Vertrag „Ändern …“.",
+    "fr.help.2": "Im Fenster wählst du zuerst das Dokument. Dann trägst du die Werte selbst ein oder holst dir einen Vorschlag der KI. Prüfe ihn und klicke „Übernehmen“ – vorher wird nichts gespeichert.",
+    "fr.help.3": "Aus Ablaufdatum, automatischer Verlängerung und Kündigungsfrist wird der letzte Tag zum Kündigen berechnet. Er steht unter „Fristen“, sobald er im gewählten Zeitraum liegt – mit „Alle“ siehst du auch, was erst in Jahren ansteht.",
+    "fr.help.4": "Rechnungen mit Zahlungsziel stehen dort, bis das Dokument in Ordnung! den Tag „Bezahlt“ trägt; Kaufbelege mit Garantie, bis die Garantie abgelaufen ist.",
+    "fr.help.5": "Steckt in einem Ordner kein Vertrag, der hier stehen soll (zum Beispiel nur Krankmeldungen, oder eine Pflichtversicherung ohne Kündigung), nimm ihn mit „Kein Vertrag – Ordner ausblenden“ aus der Liste. Ganz unten lässt er sich wieder einblenden.",
+    "fr.help.6": "Erinnerungen kommen als Mitteilung aufs Handy (ntfy): 30 und 7 Tage vor dem letzten Tag zum Kündigen, 30 Tage vor einem Vertrags- oder Garantieende, 3 Tage vor einer Zahlung.",
+    "fr.help.7": "Haushalte fassen Bereiche zusammen, deren Verträge zusammengehören – etwa ein Paar mit seinem gemeinsamen Bereich. Einstellen kann das, wer in Ordnung! Administrator ist (Knopf „Haushalte …“).",
+    "fr.tab.fristen": "Fristen",
+    "fr.tab.vers": "Versicherungen",
+    "fr.tab.vertr": "Alle Verträge",
+    "fr.tab.komm": "Kommunikation",
+    "fr.tab.energie": "Energie & Wasser",
+    "fr.intro.komm": "Telefon, Internet, Mobilfunk und Fernsehen mit Preis, Laufzeit und Kündigungstermin, je Haushalt mit der Summe pro Jahr. Darunter passende Ordner, für die noch nichts erfasst ist.",
+    "fr.intro.energie": "Strom, Gas, Wasser und Wärme mit Abschlag, Laufzeit und Kündigungstermin, je Haushalt mit der Summe pro Jahr. Darunter passende Ordner, für die noch nichts erfasst ist.",
+    "fr.noKomm": "Noch kein Telefon- oder Internetvertrag erfasst.",
+    "fr.noEnergie": "Noch kein Vertrag für Strom, Gas oder Wasser erfasst.",
+    "fr.gapsKomm": "{n} Ordner zu Telefon und Internet ohne Angaben:",
+    "fr.gapsEnergie": "{n} Ordner zu Strom, Gas und Wasser ohne Angaben:",
+    "fr.days": "Zeitraum",
+    "fr.d30": "30 Tage",
+    "fr.d90": "3 Monate",
+    "fr.d180": "6 Monate",
+    "fr.d365": "1 Jahr",
+    "fr.dall": "Alle",
+    "fr.hh": "Haushalte …",
+    "fr.hh.intro": "Ein Haushalt fasst Bereiche zusammen, die zusammengehören – Fristen, Verträge und Summen stehen dann gemeinsam. Ein Bereich gehört zu höchstens einem Haushalt; was in keinem steht, bildet eine eigene Gruppe.",
+    "fr.hh.add": "+ Haushalt",
+    "fr.hh.save": "Haushalte speichern",
+    "fr.hh.name": "Name, z. B. Familie Muster",
+    "fr.hh.remove": "Haushalt entfernen",
+    "fr.hh.saved": "Gespeichert.",
+    "fr.loading": "Wird aus Ordnung! geholt …",
+    "fr.none": "Nichts zu sehen.",
+    "fr.groupNone": "In diesem Zeitraum steht nichts an.",
+    "fr.intro.fristen": "Was im gewählten Zeitraum ansteht. Rot ist schon vorbei, orange ist innerhalb einer Woche.",
+    "fr.intro.vers": "Die Versicherungen mit Beitrag und Kündigungstermin, je Haushalt mit der Summe pro Jahr. Darunter Versicherungsordner, für die noch nichts erfasst ist.",
+    "fr.intro.vertr": "Alle erfassten Verträge – Versicherungen, Strom, Telefon, Abos –, je Haushalt mit der Summe pro Jahr.",
+    "fr.inOrdnung": "In Ordnung! öffnen",
+    "fr.today": "heute",
+    "fr.tomorrow": "morgen",
+    "fr.inDays": "in {n} Tagen",
+    "fr.overdue": "seit {n} Tagen vorbei",
+    "fr.art.kuendigung": "Kündigen bis",
+    "fr.art.ende": "Vertrag endet",
+    "fr.art.zahlung": "Zahlen bis",
+    "fr.art.garantie": "Garantie endet",
+    "fr.renews": "Ablauf {date}, sonst Verlängerung",
+    "fr.endsOn": "endet am {date}",
+    "fr.cancelBy": "kündigen bis {date}",
+    "fr.noTerm": "ohne Kündigungstermin",
+    "fr.ki": "KI",
+    "fr.kiHint": "Von der KI gelesen und noch nicht bestätigt – mit „Ändern …“ prüfen",
+    "fr.iv.monatlich": "monatlich",
+    "fr.iv.vierteljährlich": "vierteljährlich",
+    "fr.iv.halbjährlich": "halbjährlich",
+    "fr.iv.jährlich": "jährlich",
+    "fr.iv.einmalig": "einmalig",
+    "fr.c.sparte": "Was",
+    "fr.c.anbieter": "Anbieter",
+    "fr.c.beitrag": "Beitrag",
+    "fr.c.jahr": "pro Jahr",
+    "fr.c.frist": "Kündigung",
+    "fr.c.doc": "Dokument",
+    "fr.sum": "Summe pro Jahr",
+    "fr.withoutAmount": "({n} ohne Beitrag)",
+    "fr.noIns": "Noch keine Versicherung erfasst.",
+    "fr.noContracts": "Noch kein Vertrag erfasst.",
+    "fr.gaps": "{n} Versicherungsordner ohne Angaben:",
+    "vt.title": "Vertrag erfassen: {where}",
+    "vt.step1": "1. Welches Dokument beschreibt den Vertrag? Am besten der neueste Versicherungsschein oder die letzte Beitragsrechnung. Vorgewählt ist, was am besten passt.",
+    "vt.step2": "2. Werte eintragen – selbst oder mit einem Vorschlag der KI. Gespeichert wird erst mit „Übernehmen“. Leere Felder bleiben leer.",
+    "vt.ai": "KI-Vorschlag holen",
+    "vt.none": "Kein Vertrag – Ordner ausblenden",
+    "vt.save": "Übernehmen",
+    "vt.cancel": "Abbrechen",
+    "vt.open": "Erfassen …",
+    "vt.edit": "Ändern …",
+    "vt.has": "hat Vertragsdaten",
+    "vt.view": "ansehen",
+    "vt.noDocs": "In diesem Ordner liegt kein Dokument.",
+    "vt.ph.dauer": "z. B. 3 Monate",
+    "vt.h.ende": "Bis wann der Vertrag jetzt läuft (Ablauf).",
+    "vt.h.verlaengerung_monate": "Um wie viele Monate er sich ohne Kündigung verlängert – meist 12.",
+    "vt.h.kuendigungsfrist": "Wie lange vor dem Ablauf gekündigt sein muss.",
+    "vt.h.mindestlaufzeit_monate": "Nur wenn es kein Ablaufdatum gibt: Laufzeit ab Beginn.",
+    "vt.reading": "Die KI liest das Dokument …",
+    "vt.nothing": "Die KI hat in diesem Dokument keinen Vertrag erkannt – bitte ein anderes wählen oder selbst eintragen.",
+    "vt.proposed": "Vorschlag eingetragen – bitte prüfen. Gespeichert ist noch nichts.",
+    "vt.pick": "Bitte erst ein Dokument wählen.",
+    "vt.saved": "Vertrag gespeichert.",
+    "vt.noneConfirm": "„{folder}“ enthält keinen Vertrag, der hier stehen soll? Der Ordner verschwindet aus der Liste und lässt sich unten wieder einblenden.",
+    "vt.hidden": "{n} Ordner als „kein Vertrag“ ausgeblendet",
+    "vt.unhide": "wieder zeigen",
+    "ord.remind": "Erinnerungen per ntfy für",
+    "ord.remind.hint": "Benutzername, dessen Fristen jeden Morgen geprüft werden – leer heißt: keine Erinnerungen. Gesendet wird an die ntfy-Adresse unter Einstellungen → Sicherheit.",
+    "err.document not found": "Das Dokument gibt es in Ordnung! nicht (mehr) – oder du darfst es dort nicht sehen.",
+    "err.Ordnung! does not know this person or the key may not do this": "Ordnung! kennt dich unter diesem Benutzernamen nicht, oder du darfst das dort nicht (zum Beispiel nur lesen).",
+    "err.Ordnung! knows no such template": "Ordnung! ist zu alt für Fristen – bitte dort aktualisieren.",
     "page.mapError": "Die Karte lässt sich nicht zeichnen – hier ihr Text.",
     "page.toc": "Inhalt",
     "page.anchor": "Link auf diesen Abschnitt kopieren",
@@ -904,8 +1072,174 @@ const I18N = {
     "ed.saved": "Saved",
     "ed.saving": "Saving …",
     "ed.discard": "Discard the unsaved changes?",
+    "live.changed": "This page has been changed elsewhere in the meantime.",
+    "live.gone": "This page has been moved or deleted elsewhere in the meantime.",
     "page.chartError": "The diagram cannot be drawn – here is its text.",
     "page.chartZoom": "Tap: full size, or fitted to the width again",
+    "ord.title": "Aufstellungen from Ordnung!",
+    "ord.hint": "A code block ```ordnung with the line \"mappe: name\" shows the Aufstellung of a Mappe from Ordnung! – live, with the rights of the person reading the page (same user name in both apps). Create the key in Ordnung! under Settings → Connections with the right \"Other app\". It stays on this server.",
+    "ord.url": "Address",
+    "ord.link": "Address for links (if different)",
+    "ord.token": "Key",
+    "ord.ok": "Connected – you see {n} Mappen there.",
+    "ord.noMappe": "The Ordnung! block names no Mappe (line \"mappe: …\").",
+    "ord.loading": "Fetching \"{name}\" from Ordnung! …",
+    "ord.failed": "\"{name}\" cannot be fetched from Ordnung!:",
+    "ord.empty": "This Mappe holds nothing (or nothing you may see).",
+    "ord.date": "Date",
+    "ord.doc": "Document",
+    "ord.sum": "Total",
+    "ord.sumOf": "Total ({n} of {m} with an amount)",
+    "ord.caption": "Mappe \"{name}\" from {src} · {n} documents · as of {when}",
+    "ord.caption1": "Mappe \"{name}\" from {src} · 1 document · as of {when}",
+    "ord.with": "only with \"{tag}\"",
+    "ord.without": "only without \"{tag}\"",
+    "ord.editHint": "click a value to change it",
+    "ord.editTip": "Click, type the new value, Enter stores it in Ordnung!, Esc cancels",
+    "ord.saved": "{field} of “{doc}” is now {value} – stored in Ordnung!.",
+    "ord.emptyValue": "empty",
+    "ord.undo": "Undo",
+    "ord.undone": "Taken back – Ordnung! holds the value from before again.",
+    "ord.undoneN": "Taken back – Ordnung! holds the {n} values from before again.",
+    "ord.undoneSome": "Taken back: {n} of {all}. The others were changed elsewhere meanwhile and stay as they are.",
+    "err.nothing to take back": "There is no change to take back.",
+    "err.page too long for the AI": "The page is too long for the AI.",
+    "err.page changed meanwhile": "The page was changed meanwhile – please run the task again.",
+    "kt.btn": "AI",
+    "kt.tip": "Tell the AI what to do with this page",
+    "kt.tipPdf": "Ask the AI about this document",
+    "kt.title": "Task for the AI: {title}",
+    "kt.titlePdf": "Ask the AI: {title}",
+    "kt.intro": "Say in your own words what the AI should do – “check the spelling”, “summarise”, or “set the amount of the March invoice to 120 €”. The AI makes a proposal; nothing is stored until you accept it.",
+    "kt.introRead": "You may only read this page: the AI answers questions about it but changes nothing.",
+    "kt.introPdf": "The AI does not change a PDF – it only answers questions about its content.",
+    "kt.ph": "What should the AI do?",
+    "kt.phPdf": "What would you like to know?",
+    "kt.keys": "⌘/Ctrl + Enter runs it",
+    "kt.go": "Run",
+    "kt.busy": "The AI is working …",
+    "kt.textHead": "Change the page text",
+    "kt.legend": "Red: goes · Green: comes",
+    "kt.fieldsHead": "Change values in Ordnung!",
+    "kt.field": "Field",
+    "kt.before": "Before",
+    "kt.after": "After",
+    "kt.take": "Accept",
+    "kt.undoHint": "Ordnung! keeps no earlier values. Wissen! keeps them: after accepting, “Undo” takes the change back.",
+    "kt.missing": "Not read (Ordnung! unreachable or Mappe unknown): {names}",
+    "kt.nothing": "The AI proposes no change.",
+    "kt.cost": "{model}, {cost}",
+    "kt.apply": "Accept",
+    "kt.noneChosen": "Nothing chosen.",
+    "kt.savedText": "Page saved (the version before is kept in the versions).",
+    "kt.savedField": "One value changed in Ordnung!.",
+    "kt.savedFields": "{n} values changed in Ordnung!.",
+    "fr.title": "Deadlines & contracts",
+    "fr.short": "Deadlines",
+    "fr.open": "Deadlines & contracts",
+    "fr.page": "When something needs doing – cancelling, paying, using a warranty – and which contracts and insurances there are, with what they cost a year. The details are kept at the documents in Ordnung!; this page puts them together. You only see what you may read in Ordnung!.",
+    "fr.help": "How it works",
+    "fr.help.1": "A contract is recorded at one document – best the policy or the latest premium notice. Under “Insurances”, “Communication” and “Energy & water” every matching folder without details has the button “Record …”, a recorded contract has “Change …”.",
+    "fr.help.2": "In the window, first choose the document. Then type the values yourself or get a proposal from the AI. Check it and click “Apply” – nothing is stored before.",
+    "fr.help.3": "From the expiry date, the automatic renewal and the notice period the last day to cancel is worked out. It shows under “Deadlines” once it lies in the chosen period – with “All” you also see what is years away.",
+    "fr.help.4": "Bills with a due date show until the document carries the tag “Bezahlt” in Ordnung!; receipts with a warranty until the warranty has run out.",
+    "fr.help.5": "If a folder holds no contract to list (only sick notes, say, or a compulsory insurance you cannot cancel), take it off the list with “No contract – hide folder”. It can be shown again at the very bottom.",
+    "fr.help.6": "Reminders arrive as a phone notification (ntfy): 30 and 7 days before the last day to cancel, 30 days before a contract or warranty ends, 3 days before a payment.",
+    "fr.help.7": "Households put together areas whose contracts belong together – a couple with their shared area, say. Whoever is an administrator in Ordnung! sets them (button “Households …”).",
+    "fr.tab.fristen": "Deadlines",
+    "fr.tab.vers": "Insurances",
+    "fr.tab.vertr": "All contracts",
+    "fr.tab.komm": "Communication",
+    "fr.tab.energie": "Energy & water",
+    "fr.intro.komm": "Phone, internet, mobile and TV with price, term and cancellation date, per household with the yearly total. Below, matching folders with nothing recorded yet.",
+    "fr.intro.energie": "Power, gas, water and heat with instalment, term and cancellation date, per household with the yearly total. Below, matching folders with nothing recorded yet.",
+    "fr.noKomm": "No phone or internet contract recorded yet.",
+    "fr.noEnergie": "No contract for power, gas or water recorded yet.",
+    "fr.gapsKomm": "{n} phone and internet folders without details:",
+    "fr.gapsEnergie": "{n} power, gas and water folders without details:",
+    "fr.days": "Period",
+    "fr.d30": "30 days",
+    "fr.d90": "3 months",
+    "fr.d180": "6 months",
+    "fr.d365": "1 year",
+    "fr.dall": "All",
+    "fr.hh": "Households …",
+    "fr.hh.intro": "A household puts together areas that belong together – deadlines, contracts and totals then show together. An area belongs to one household at most; what is in none forms a group of its own.",
+    "fr.hh.add": "+ Household",
+    "fr.hh.save": "Save households",
+    "fr.hh.name": "Name, e.g. Smith family",
+    "fr.hh.remove": "Remove household",
+    "fr.hh.saved": "Saved.",
+    "fr.loading": "Fetching from Ordnung! …",
+    "fr.none": "Nothing to show.",
+    "fr.groupNone": "Nothing due in this period.",
+    "fr.intro.fristen": "What is due in the chosen period. Red is past, orange is within a week.",
+    "fr.intro.vers": "The insurances with premium and cancellation date, per household with the yearly total. Below, insurance folders with nothing recorded yet.",
+    "fr.intro.vertr": "All recorded contracts – insurances, power, phone, subscriptions –, per household with the yearly total.",
+    "fr.inOrdnung": "Open in Ordnung!",
+    "fr.today": "today",
+    "fr.tomorrow": "tomorrow",
+    "fr.inDays": "in {n} days",
+    "fr.overdue": "{n} days ago",
+    "fr.art.kuendigung": "Cancel by",
+    "fr.art.ende": "Contract ends",
+    "fr.art.zahlung": "Pay by",
+    "fr.art.garantie": "Warranty ends",
+    "fr.renews": "expires {date}, otherwise renews",
+    "fr.endsOn": "ends on {date}",
+    "fr.cancelBy": "cancel by {date}",
+    "fr.noTerm": "no cancellation date",
+    "fr.ki": "AI",
+    "fr.kiHint": "Read by the AI and not confirmed yet – check with “Change …”",
+    "fr.iv.monatlich": "monthly",
+    "fr.iv.vierteljährlich": "quarterly",
+    "fr.iv.halbjährlich": "half-yearly",
+    "fr.iv.jährlich": "yearly",
+    "fr.iv.einmalig": "once",
+    "fr.c.sparte": "What",
+    "fr.c.anbieter": "Provider",
+    "fr.c.beitrag": "Premium",
+    "fr.c.jahr": "per year",
+    "fr.c.frist": "Cancellation",
+    "fr.c.doc": "Document",
+    "fr.sum": "Total per year",
+    "fr.withoutAmount": "({n} without premium)",
+    "fr.noIns": "No insurance recorded yet.",
+    "fr.noContracts": "No contract recorded yet.",
+    "fr.gaps": "{n} insurance folders without details:",
+    "vt.title": "Record a contract: {where}",
+    "vt.step1": "1. Which document describes the contract? Best the latest policy or premium notice. The best match is chosen already.",
+    "vt.step2": "2. Enter the values – yourself or with a proposal from the AI. Nothing is stored before “Apply”. Empty fields stay empty.",
+    "vt.ai": "Get AI proposal",
+    "vt.none": "No contract – hide folder",
+    "vt.save": "Apply",
+    "vt.cancel": "Cancel",
+    "vt.open": "Record …",
+    "vt.edit": "Change …",
+    "vt.has": "has contract details",
+    "vt.view": "view",
+    "vt.noDocs": "This folder holds no document.",
+    "vt.ph.dauer": "e.g. 3 Monate",
+    "vt.h.ende": "Until when the contract runs now (expiry).",
+    "vt.h.verlaengerung_monate": "By how many months it renews unless cancelled – mostly 12.",
+    "vt.h.kuendigungsfrist": "How long before expiry it must be cancelled.",
+    "vt.h.mindestlaufzeit_monate": "Only without an expiry date: the term from the start.",
+    "vt.reading": "The AI is reading the document …",
+    "vt.nothing": "The AI found no contract in this document – choose another one or type the values.",
+    "vt.proposed": "Proposal filled in – please check it. Nothing is stored yet.",
+    "vt.pick": "Please choose a document first.",
+    "vt.saved": "Contract stored.",
+    "vt.noneConfirm": "“{folder}” holds no contract to list here? The folder leaves the list and can be shown again below.",
+    "vt.hidden": "{n} folders hidden as “no contract”",
+    "vt.unhide": "show again",
+    "ord.remind": "Reminders by ntfy for",
+    "ord.remind.hint": "User name whose deadlines are checked every morning – empty means no reminders. They go to the ntfy address under Settings → Security.",
+    "err.document not found": "Ordnung! has no such document (any more) – or you may not see it there.",
+    "err.Ordnung! does not know this person or the key may not do this": "Ordnung! does not know you under this user name, or you may not do this there (read only, say).",
+    "err.Ordnung! knows no such template": "Ordnung! is too old for deadlines – please update it.",
+    "err.Ordnung! is not set up": "Ordnung! is not connected yet (Settings → Connections).",
+    "err.Ordnung! cannot be reached": "Ordnung! cannot be reached right now.",
+    "err.Ordnung! refused the key": "Ordnung! refuses the key – is it still valid?",
     "page.mapError": "The map cannot be drawn – here is its text.",
     "page.toc": "Contents",
     "page.anchor": "Copy a link to this section",
@@ -1331,11 +1665,14 @@ const store = {
 
 // ------------------------------------------------------------------- api
 
+// this tab, so that it can skip the change events it caused itself (see Live)
+const CLIENT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+
 async function api(path, options = {}) {
   const res = await fetch('api/' + path, {
     credentials: 'same-origin',
-    headers: options.body ? { 'Content-Type': 'application/json' } : {},
     ...options,
+    headers: { 'X-Client-Id': CLIENT_ID, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
   });
   if (res.status === 401) { showLogin(); throw new Error('unauthorized'); }
   if (!res.ok) {
@@ -1431,6 +1768,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => appl
 // ----------------------------------------------------------------- views
 
 async function showLogin() {
+  Live.stop();
   $('view-app').hidden = true;
   $('view-login').hidden = false;
   let setup = { needed: false, home: true };
@@ -1470,6 +1808,90 @@ async function showApp() {
   await Promise.all([loadTree(), loadReading(), loadStatus(), loadTags(), loadPins().catch(() => null)]);
   await loadDocs();
   loadUpdate();
+  Live.start();
+}
+
+// ------------------------------------------------------------------ live
+
+// The server says what changed (/api/events): another tab, another device, the API, MCP or a
+// scan. Only the topic comes along; this page reloads what it shows, with its own rights.
+// An open editor is never touched: it only learns that its page changed elsewhere.
+const Live = {
+  src: null,
+  pending: new Set(),
+  timer: null,
+  start() {
+    if (!window.EventSource || (this.src && this.src.readyState !== EventSource.CLOSED)) return;
+    this.src = new EventSource('api/events');
+    this.src.addEventListener('change', ev => {
+      let data;
+      try { data = JSON.parse(ev.data); } catch { return; }
+      if (data.origin === CLIENT_ID) return;       // this tab did it and shows it already
+      data.topics.forEach(topic => this.pending.add(topic));
+      this.later();
+    });
+    this.src.addEventListener('resync', () => {     // restart or long away: events got lost
+      ['docs', 'inbox'].forEach(topic => this.pending.add(topic));
+      this.later();
+    });
+  },
+  stop() {
+    if (this.src) this.src.close();
+    this.src = null;
+  },
+  later() {                                         // a burst of changes, one reload
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.apply(), 300);
+  },
+  async apply() {
+    if (document.hidden || !State.me) return;       // caught up when the tab is shown again
+    const topics = this.pending;
+    this.pending = new Set();
+    try {
+      if (topics.has('docs')) {
+        await refreshAreas();
+        loadTree();
+        loadDocs(false, true);
+        loadTags();
+        loadPins().catch(() => null);
+        if (!$('startpage').hidden) loadStart();
+        if (!$('trashpage').hidden) loadTrash();
+        if (!$('pagepage').hidden && Page.doc) livePage();
+      }
+      if (topics.has('docs') || topics.has('inbox')) loadStatus();
+      if (topics.has('inbox') && !$('inboxpage').hidden) loadInbox();
+    } catch { /* the next change tries again */ }
+  },
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Live.pending.size) Live.apply(); });
+
+// the page being read changed elsewhere: show the new text where the reader was; while editing only say so
+async function livePage() {
+  const shown = Page.doc;
+  let now;
+  try { now = await api('documents/' + shown.id); } catch (e) {
+    if (e.status === 404) toast(esc(t('live.gone')));
+    return;
+  }
+  if (now.sha256 === shown.sha256 && now.path === shown.path) return;
+  if (Edit.on) { toast(esc(t('live.changed'))); return; }
+  const body = $('page-body');
+  const top = body.scrollTop, outer = document.scrollingElement.scrollTop;
+  await openPageView(shown.id);
+  body.scrollTop = top;
+  document.scrollingElement.scrollTop = outer;
+}
+
+// a new or renamed area elsewhere: the chips follow, the choice made here stays
+async function refreshAreas() {
+  const areas = await api('areas');
+  const before = State.areas.map(a => a.name);
+  const all = before.every(n => State.active.has(n));
+  State.areas = areas;
+  const names = areas.map(a => a.name);
+  State.active = new Set(names.filter(n => State.active.has(n) || (all && !before.includes(n))));
+  if (!State.active.size) State.active = new Set(names);
+  renderChips();
 }
 
 // ----------------------------------------------------------------- chips
@@ -1628,7 +2050,7 @@ function selectFolder(path) {
 
 let listToken = 0;
 
-async function loadDocs(append = false) {
+async function loadDocs(append = false, keep = false) {
   const token = ++listToken;
   const offset = append ? State.items.length : 0;
   const searching = State.query.trim().length > 0;
@@ -1642,7 +2064,8 @@ async function loadDocs(append = false) {
     'q=' + encodeURIComponent(State.query),
     'sort=' + (showsShelf() ? State.shelfSort.split(':')[0] : bestFirst() ? 'relevance' : State.sort),
     'desc=' + (showsShelf() ? State.shelfSort.endsWith(':desc') : State.desc),
-    'limit=' + PAGE,
+    // keep: reload as many as are shown, so the list does not jump back to the top
+    'limit=' + (keep ? Math.max(PAGE, State.items.length) : PAGE),
     'offset=' + offset,
   ].join('&');
   const data = await api('documents?' + params);
@@ -2069,6 +2492,8 @@ async function loadStatus() {
     const s = await api('status');
     State.status = s;
     paintAskButton();
+    paintFristenButton();
+    paintAiButtons();
     paintInboxCount(s.inbox);
     const time = s.last_scan ? new Date(s.last_scan).toLocaleString(LANG, { dateStyle: 'short', timeStyle: 'short' }) : '–';
     const texts = s.texts && s.texts.done < s.texts.total ? ' · ' + t('status.texts', s.texts) : '';
@@ -2098,6 +2523,7 @@ function route() {
   const inSettings = !!m;
   const start = /^#\/start/.test(location.hash);
   const trash = /^#\/papierkorb/.test(location.hash);
+  const fr = location.hash.match(/^#\/fristen(?:\/([a-z]+))?/);
   const inbox = /^#\/eingang/.test(location.hash);
   const pdf = location.hash.match(/^#\/pdf\/([0-9a-z]{6,64})(?:\/(\d+))?/);
   const link = location.hash.match(/^#\/dokument\/([0-9a-z]{6,64})(?:\/(\d+))?/);
@@ -2106,15 +2532,17 @@ function route() {
   $('pagepage').hidden = !page;
   $('startpage').hidden = !start;
   $('trashpage').hidden = !trash;
+  $('fristenpage').hidden = !fr;
   $('inboxpage').hidden = !inbox;
   $('pdfpage').hidden = !pdf;
   if (!pdf) closeReader();
-  const other = inSettings || !!page || start || trash || inbox || !!pdf;
+  const other = inSettings || !!page || start || trash || inbox || !!pdf || !!fr;
   $('archive-toolbar').hidden = other;
   $('archive-layout').hidden = other;
   if (page) { openPageView(page[1], page[2] ? safeDecode(page[2]) : ''); return; }
   if (start) { loadStart(); return; }
   if (trash) { loadTrash(); return; }
+  if (fr) { openFristen(fr[1] || 'fristen'); return; }
   if (inbox) { loadInbox(); return; }
   if (pdf) { openReader(pdf[1], pdf[2] ? Number(pdf[2]) : 0); return; }
   if (!inSettings) return;
@@ -2132,7 +2560,7 @@ function showPane(pane) {
   if (pane === 'account') loadAccountSecurity();
   if (pane === 'security') loadSecurity();
   if (pane === 'general') $('set-theme').value = theme;
-  if (pane === 'connections') { loadApiKey(); loadMcp(); loadVikunja(); }
+  if (pane === 'connections') { loadApiKey(); loadMcp(); loadVikunja(); loadOrdnung(); }
   if (pane === 'ai') loadAI();
   if (pane === 'about') loadAbout();
   if (pane === 'storage') loadStorage();
@@ -3020,6 +3448,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   initQr();
   initToc();
   $('vk-save').addEventListener('click', saveVikunja);
+  $('ord-save').addEventListener('click', saveOrdnung);
+  initFristen();
   $('vk-project').addEventListener('change', saveVikunja);
   $('settings').addEventListener('click', ev => {
     const btn = ev.target.closest('[data-pick]');
@@ -3707,7 +4137,7 @@ async function uploadToInbox(files) {
       try {
         const res = await fetch('api/inbox/upload?name=' + encodeURIComponent(f.name), {
           method: 'POST', body: f, credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/octet-stream' } });
+          headers: { 'Content-Type': 'application/octet-stream', 'X-Client-Id': CLIENT_ID } });
         if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
         ok++;
       } catch (e) { toast(esc(`${f.name}: ${errText(e)}`)); }
@@ -3859,7 +4289,11 @@ function paintVersion() {
   view.className = 'ver-view ver-view--diff';
   if (!Ver.loaded.diff) { view.innerHTML = `<p class="start-hint">${esc(t('ver.same'))}</p>`; return; }
   // unified diff from the version to the page as it is now: "-" was there then, "+" came since
-  view.innerHTML = Ver.loaded.diff.split('\n').slice(2).map(line => {
+  view.innerHTML = diffHtml(Ver.loaded.diff);
+}
+
+function diffHtml(diff) {
+  return diff.replace(/\n$/, '').split('\n').slice(2).map(line => {
     const kind = line.startsWith('@@') ? 'hunk' : line.startsWith('-') ? 'del' : line.startsWith('+') ? 'add' : 'same';
     const text = kind === 'hunk' ? '⋯' : line.slice(1);
     return `<div class="diff-line diff-line--${kind}">${esc(text) || '&nbsp;'}</div>`;
@@ -4153,7 +4587,7 @@ async function uploadAssets(files) {
     toast(esc(t('ed.upload', { name: file.name })), null, 60000);
     try {
       const res = await fetch(`api/documents/${Edit.doc.id}/asset?name=${encodeURIComponent(file.name || 'bild.png')}`,
-        { method: 'POST', credentials: 'same-origin', body: file });
+        { method: 'POST', credentials: 'same-origin', body: file, headers: { 'X-Client-Id': CLIENT_ID } });
       if (!res.ok) {
         let detail = `${res.status}`;
         try { detail = (await res.json()).detail || detail; } catch { /* keep */ }
@@ -4553,6 +4987,114 @@ function longPress(el, fire) {
   el.addEventListener('click', ev => { if (fired) { fired = false; ev.stopImmediatePropagation(); } }, true);
 }
 
+// ------------------------------------------------------------ a task for the AI
+// On a page: "Rechtschreibung", "fasse zusammen", "setze den Betrag der Rechnung vom März auf 120 €".
+// The AI only proposes – the new page text as a comparison, changed fields in Ordnung! with the
+// value before and after. Stored is only what the person confirms; the page text before goes to
+// the versions, the fields can be put back with "Rückgängig". On a PDF the AI only answers.
+
+const aiFor = doc => !!doc && ((State.status || {}).ai_areas || []).includes(doc.area);
+
+// the status may arrive after the page or PDF is open – and the AI may be switched on or off meanwhile
+function paintAiButtons() {
+  $('page-ai').hidden = !aiFor(Page.doc);
+  $('pdf-ai').hidden = !aiFor(Reader.doc);
+}
+const KT = { doc: null, proposal: null, busy: false };
+
+function openAiTask(doc) {
+  KT.doc = doc;
+  KT.proposal = null;
+  const pdf = doc.ext !== 'md';
+  $('kt-title').textContent = t(pdf ? 'kt.titlePdf' : 'kt.title', { title: doc.title });
+  $('kt-intro').textContent = t(pdf ? 'kt.introPdf' : canWrite(doc) ? 'kt.intro' : 'kt.introRead');
+  $('kt-task').placeholder = t(pdf ? 'kt.phPdf' : 'kt.ph');
+  $('kt-result').hidden = true;
+  $('kt-apply').hidden = true;
+  $('kt-msg').textContent = '';
+  $('kt-busy').textContent = '';
+  $('kt-dlg').showModal();
+  $('kt-task').focus();
+}
+
+async function runAiTask() {
+  const task = $('kt-task').value.trim();
+  if (!task || KT.busy) return;
+  KT.busy = true;
+  $('kt-go').disabled = true;
+  $('kt-apply').hidden = true;
+  $('kt-result').hidden = true;
+  $('kt-msg').textContent = '';
+  $('kt-busy').textContent = t('kt.busy');
+  try {
+    KT.proposal = await api(`documents/${KT.doc.id}/auftrag`, { method: 'POST', body: JSON.stringify({ auftrag: task }) });
+    KT.task = task;
+    paintAiTask();
+  } catch (e) {
+    setMsg($('kt-msg'), errText(e), false);
+  } finally {
+    KT.busy = false;
+    $('kt-go').disabled = false;
+    $('kt-busy').textContent = '';
+  }
+}
+
+function paintAiTask() {
+  const p = KT.proposal;
+  $('kt-answer').textContent = p.antwort || '';
+  $('kt-answer').hidden = !p.antwort;
+  const withText = p.text != null && !!p.diff;
+  $('kt-diff-box').hidden = !withText;
+  $('kt-text-on').checked = true;
+  $('kt-diff').innerHTML = withText ? diffHtml(p.diff) : '';
+  const fields = p.felder || [];
+  $('kt-fields-box').hidden = !fields.length;
+  $('kt-fields').innerHTML = fields.length ? `<thead><tr><th></th><th>${esc(t('ord.doc'))}</th><th>${esc(t('kt.field'))}</th>` +
+    `<th>${esc(t('kt.before'))}</th><th>${esc(t('kt.after'))}</th></tr></thead><tbody>` +
+    fields.map((f, i) => `<tr><td><input type="checkbox" class="kt-on" data-i="${i}" checked aria-label="${esc(t('kt.take'))}"></td>` +
+      `<td>${esc(f.titel)}${f.datum ? ` <span class="kt-date">${esc(ordDate(f.datum))}</span>` : ''}</td><td>${esc(f.label)}</td>` +
+      `<td class="kt-old">${esc(ordPlain(f.alt, f.typ)) || '–'}</td><td class="kt-new">${esc(ordPlain(f.neu, f.typ)) || esc(t('ord.emptyValue'))}</td></tr>`).join('') +
+    '</tbody>' : '';
+  const notes = [];
+  if ((p.ohne || []).length) notes.push(t('kt.missing', { names: p.ohne.join(', ') }));
+  if (!withText && !fields.length && !p.nur_fragen) notes.push(t('kt.nothing'));
+  if (p.model) notes.push(p.cost ? t('kt.cost', { model: p.model, cost: p.cost.toLocaleString(LANG, { style: 'currency', currency: 'USD', maximumFractionDigits: 4 }) }) : p.model);
+  $('kt-cost').textContent = notes.join(' · ');
+  $('kt-result').hidden = false;
+  $('kt-apply').hidden = !(withText || fields.length);
+}
+
+async function applyAiTask() {
+  const p = KT.proposal, doc = KT.doc;
+  if (!p) return;
+  const text = p.text != null && p.diff && $('kt-text-on').checked ? p.text : null;
+  const felder = [...$('kt-fields').querySelectorAll('.kt-on:checked')].map(b => p.felder[b.dataset.i])
+    .map(f => ({ dok: f.dok, feld: f.feld, wert: f.neu, typ: f.typ, titel: f.titel, label: f.label }));
+  if (text == null && !felder.length) { setMsg($('kt-msg'), t('kt.noneChosen'), false); return; }
+  $('kt-apply').disabled = true;
+  try {
+    const r = await api(`documents/${doc.id}/auftrag/anwenden`, { method: 'POST',
+      body: JSON.stringify({ auftrag: KT.task || '', text, base_version: p.version, felder }) });
+    $('kt-dlg').close();
+    const parts = [];
+    if (text != null) parts.push(t('kt.savedText'));
+    if ((r.felder || []).length) parts.push(t(r.felder.length === 1 ? 'kt.savedField' : 'kt.savedFields', { n: r.felder.length }));
+    toast(esc(parts.join(' ')), (r.felder || []).length ? { label: t('ord.undo'), run: undoOrdnung } : null, 15000);
+    if (text != null) afterChange(doc);
+    else document.querySelectorAll('figure.ord-block').forEach(fig => reloadOrdnung(fig));
+  } catch (e) {
+    setMsg($('kt-msg'), errText(e), false);
+  } finally { $('kt-apply').disabled = false; }
+}
+
+function initAiTask() {
+  $('kt-go').addEventListener('click', runAiTask);
+  $('kt-apply').addEventListener('click', applyAiTask);
+  $('kt-task').addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); runAiTask(); }
+  });
+}
+
 // ------------------------------------------------------------ cheat sheet
 // The AI reads a manual and writes "<Titel> – Spickzettel" next to it: maintenance, error codes,
 // spare parts, values – each with a link that opens the reader at the page.
@@ -4641,6 +5183,323 @@ async function openMaintenance(doc) {
     } catch (e) { setMsg($('mt-msg'), errText(e), false); }
     finally { $('mt-create').disabled = false; }
   };
+}
+
+// ------------------------------------------------------- Fristen & Verträge
+// The rubric "Fristen": what is due (cancel by, contract end, bills, warranty) and the contracts and
+// insurances with their yearly cost, per household. The data are the contract fields at the
+// documents in Ordnung!; Wissen! asks for them as the person signed in, so everybody sees only
+// what they may read there, and stores only where they may write there.
+
+const Fr = { tab: 'fristen', data: null, hh: null, ready: false };
+const frMoney = v => Number(v).toLocaleString(LANG, { style: 'currency', currency: 'EUR' });
+const frArea = a => (Fr.data && Fr.data.bereiche && Fr.data.bereiche[a]) || a;
+const frLink = () => ((Fr.data && Fr.data.link) || '').replace(/\/$/, '');
+
+function frDays(n) {
+  if (n === 0) return t('fr.today');
+  if (n === 1) return t('fr.tomorrow');
+  return n < 0 ? t('fr.overdue', { n: -n }) : t('fr.inDays', { n });
+}
+
+function frDoc(id, title) {
+  const link = frLink();
+  return link ? `<a class="fd-link" href="${esc(link)}/#/dok/${encodeURIComponent(id)}" target="_blank" rel="noopener" title="${esc(t('fr.inOrdnung'))}">${esc(title)}</a>`
+    : esc(title);
+}
+
+function initFristen() {
+  $('fr-days').value = store.get('fristenTage', '180');
+  $('fr-days').addEventListener('change', () => { store.set('fristenTage', $('fr-days').value); loadFristen(); });
+  $('fr-hh').addEventListener('click', () => { const c = $('fr-hh-card'); c.hidden = !c.hidden; if (!c.hidden) renderHaushalte(); });
+  $('fr-hh-add').addEventListener('click', () => { Fr.hh.haushalte.push({ name: '', areas: [] }); renderHaushalte(); });
+  $('fr-hh-save').addEventListener('click', saveHaushalte);
+  $('vt-ai').addEventListener('click', vtAI);
+  $('vt-save').addEventListener('click', vtSave);
+  $('vt-none').addEventListener('click', vtNone);
+  $('vt-cancel').addEventListener('click', () => $('vt-dlg').close());
+}
+
+function paintFristenButton() {
+  const on = !!(State.status && State.status.ordnung);
+  $('btn-fristen').hidden = !on;
+}
+
+// the tabs that show one kind of contract, with the folders of that kind that have no data yet
+const FR_KINDS = ['versicherungen', 'kommunikation', 'energie'];
+
+async function openFristen(tab) {
+  Fr.tab = ['fristen', ...FR_KINDS, 'vertraege'].includes(tab) ? tab : 'fristen';
+  document.querySelectorAll('.fr-tab').forEach(a => a.classList.toggle('is-active', a.dataset.tab === Fr.tab));
+  $('fr-days').hidden = Fr.tab !== 'fristen';
+  // households can be set by whoever is an administrator in Ordnung!
+  if (!Fr.hh) {
+    try { Fr.hh = await api('haushalte'); } catch { Fr.hh = {}; }
+  }
+  $('fr-hh').hidden = !Fr.hh.haushalte;
+  loadFristen();
+}
+
+async function loadFristen() {
+  const box = $('fr-content');
+  box.innerHTML = `<p class="start-hint">${esc(t('fr.loading'))}</p>`;
+  $('fr-intro').textContent = t({ fristen: 'fr.intro.fristen', versicherungen: 'fr.intro.vers', kommunikation: 'fr.intro.komm',
+    energie: 'fr.intro.energie', vertraege: 'fr.intro.vertr' }[Fr.tab]);
+  try {
+    if (Fr.tab === 'fristen') {
+      Fr.data = await api('fristen?tage=' + encodeURIComponent($('fr-days').value));
+      box.innerHTML = Fr.data.gruppen.map(renderFristenGroup).join('') || `<p class="start-hint">${esc(t('fr.none'))}</p>`;
+    } else {
+      Fr.data = await api('vertraege' + (FR_KINDS.includes(Fr.tab) ? '?nur=' + Fr.tab : ''));
+      box.innerHTML = (Fr.data.gruppen.map(renderVertragGroup).join('') || `<p class="start-hint">${esc(t('fr.none'))}</p>`) +
+        renderHiddenFolders(Fr.data.kein_vertrag || []);
+      box.querySelectorAll('[data-vt]').forEach(b => b.addEventListener('click', () => openVertrag(JSON.parse(b.dataset.vt))));
+      box.querySelectorAll('[data-unhide]').forEach(b => b.addEventListener('click', async () => {
+        try {
+          await api('vertraege/ordner', { method: 'POST', body: JSON.stringify({ ...JSON.parse(b.dataset.unhide), kein_vertrag: false }) });
+          loadFristen();
+        } catch (e) { toast(esc(errText(e))); }
+      }));
+    }
+  } catch (e) {
+    box.innerHTML = `<p class="form-msg is-error fr-error">${esc(errText(e))}</p>`;
+  }
+}
+
+function frWhat(x) {
+  const kind = t('fr.art.' + x.art);
+  const who = [x.anbieter, x.sparte || x.artikel].filter(Boolean).join(' · ');
+  let extra = '';
+  if (x.art === 'kuendigung') extra = t('fr.renews', { date: formatDate(x.termin) });
+  if (x.art === 'zahlung' && x.betrag) extra = frMoney(x.betrag);
+  return `<b>${esc(kind)}</b>${who ? ' – ' + esc(who) : ''}${extra ? `<div class="fr-sub">${esc(extra)}</div>` : ''}`;
+}
+
+function renderFristenGroup(g) {
+  const rows = g.fristen.map(x => `<tr class="fd-table__row${x.tage < 0 ? ' fr-late' : x.tage <= 7 ? ' fr-soon' : ''}">` +
+    `<td class="fd-table__cell fr-when">${esc(formatDate(x.datum))}<div class="fr-sub">${esc(frDays(x.tage))}</div></td>` +
+    `<td class="fd-table__cell">${frWhat(x)}</td>` +
+    `<td class="fd-table__cell">${frDoc(x.doc.id, x.doc.title)}<div class="fr-sub">${esc(frArea(x.doc.area))} · ${esc(x.doc.folder)}</div></td></tr>`).join('');
+  return `<section class="fr-group"><h3 class="fd-title fd-title--h5">${esc(g.name)}</h3>` +
+    (rows ? `<div class="fr-wrap"><table class="fd-table fr-table"><tbody class="fd-table__body">${rows}</tbody></table></div>`
+          : `<p class="start-hint">${esc(t('fr.groupNone'))}</p>`) + '</section>';
+}
+
+function renderVertragGroup(g) {
+  const rows = g.vertraege.map(r => {
+    const w = r.werte, k = r.kuendigung;
+    const ki = r.ki.length ? ` <span class="fr-ki" title="${esc(t('fr.kiHint'))}">${esc(t('fr.ki'))}</span>` : '';
+    const beitrag = w.betrag ? `${esc(frMoney(w.betrag))}${w.intervall ? ' ' + esc(t('fr.iv.' + w.intervall)) : ''}` : '–';
+    const term = !k ? `<span class="fr-sub">${esc(t('fr.noTerm'))}</span>` : k.fest ? esc(t('fr.endsOn', { date: formatDate(k.termin) }))
+      : k.kuendigen_bis ? `${esc(t('fr.cancelBy', { date: formatDate(k.kuendigen_bis) }))}<div class="fr-sub">${esc(t('fr.renews', { date: formatDate(k.termin) }))}</div>`
+      : esc(t('fr.renews', { date: formatDate(k.termin) }));
+    return `<tr class="fd-table__row"><td class="fd-table__cell"><b>${esc(r.sparte)}</b>${ki}<div class="fr-sub">${esc(frArea(r.area))}</div></td>` +
+      `<td class="fd-table__cell">${esc(w.anbieter || '')}${w.vertragsnummer ? `<div class="fr-sub">${esc(w.vertragsnummer)}</div>` : ''}</td>` +
+      `<td class="fd-table__cell fr-num">${beitrag}</td>` +
+      `<td class="fd-table__cell fr-num">${r.jahresbetrag ? esc(frMoney(r.jahresbetrag)) : '–'}</td>` +
+      `<td class="fd-table__cell">${term}</td>` +
+      `<td class="fd-table__cell">${frDoc(r.id, r.title)}` +
+      (r.writable ? ` <button type="button" class="fd-button fd-button--transparent fr-edit" data-vt="${esc(JSON.stringify({ area: r.area, folder: r.folder, id: r.id }))}">${esc(t('vt.edit'))}</button>` : '') +
+      '</td></tr>';
+  }).join('');
+  const head = `<thead class="fd-table__header"><tr class="fd-table__row"><th class="fd-table__cell">${esc(t('fr.c.sparte'))}</th>` +
+    `<th class="fd-table__cell">${esc(t('fr.c.anbieter'))}</th><th class="fd-table__cell fr-num">${esc(t('fr.c.beitrag'))}</th>` +
+    `<th class="fd-table__cell fr-num">${esc(t('fr.c.jahr'))}</th><th class="fd-table__cell">${esc(t('fr.c.frist'))}</th>` +
+    `<th class="fd-table__cell">${esc(t('fr.c.doc'))}</th></tr></thead>`;
+  const foot = g.vertraege.length ? `<tfoot><tr class="fd-table__row"><td class="fd-table__cell" colspan="3"><b>${esc(t('fr.sum'))}</b>` +
+    (g.ohne_betrag ? ` <span class="fr-sub">${esc(t('fr.withoutAmount', { n: g.ohne_betrag }))}</span>` : '') +
+    `</td><td class="fd-table__cell fr-num"><b>${esc(frMoney(g.summe_jahr))}</b></td><td class="fd-table__cell" colspan="2"></td></tr></tfoot>` : '';
+  const gaps = g.luecken.length ? `<div class="fr-gaps"><p class="start-hint">${esc(t({ versicherungen: 'fr.gaps', kommunikation: 'fr.gapsKomm',
+    energie: 'fr.gapsEnergie' }[Fr.tab] || 'fr.gaps', { n: g.luecken.length }))}</p><ul>` +
+    g.luecken.map(x => `<li><span>${esc(frArea(x.area))} · ${esc(x.folder)}</span>` +
+      (x.writable ? ` <button type="button" class="fd-button fd-button--transparent fr-edit" data-vt="${esc(JSON.stringify({ area: x.area, folder: x.folder }))}">${esc(t('vt.open'))}</button>` : '') +
+      '</li>').join('') + '</ul></div>' : '';
+  return `<section class="fr-group"><h3 class="fd-title fd-title--h5">${esc(g.name)}</h3>` +
+    (rows ? `<div class="fr-wrap"><table class="fd-table fr-table">${head}<tbody class="fd-table__body">${rows}</tbody>${foot}</table></div>`
+          : `<p class="start-hint">${esc(t({ versicherungen: 'fr.noIns', kommunikation: 'fr.noKomm', energie: 'fr.noEnergie' }[Fr.tab] || 'fr.noContracts'))}</p>`) + gaps + '</section>';
+}
+
+function renderHiddenFolders(list) {
+  if (!list.length) return '';
+  return `<details class="fr-hidden"><summary>${esc(t('vt.hidden', { n: list.length }))}</summary><ul>` +
+    list.map(x => `<li>${esc(frArea(x.area))} · ${esc(x.folder)} <button type="button" class="fd-button fd-button--transparent fr-edit" ` +
+      `data-unhide="${esc(JSON.stringify(x))}">${esc(t('vt.unhide'))}</button></li>`).join('') + '</ul></details>';
+}
+
+// Fill in a contract: pick the document that describes it, let the AI propose values (nothing is
+// stored), check and correct them, then "Übernehmen" stores them at the document in Ordnung!.
+const Vt = { area: '', folder: '', docs: [], id: '', spec: null };
+// The document that best describes a contract. A letter that names the folder's own provider
+// ("Apothekerversorgung" in the folder of that name) beats one from somewhere else – an exemption
+// from the Deutsche Rentenversicherung lies there too, but is not this contract. Then the policy,
+// a membership confirmation, what changes or bills it; then the newest.
+const VT_KIND = [/versicherungsschein|police|vertragsbestätigung|auftragsbestätigung|vertragsübersicht/i, /mitgliedschaft|mitgliedsbescheinigung|nachtrag|vertrag|tarif/i,
+  /beitragsrechnung|beitragsbescheinigung|beitragsanpassung|beitrag/i];
+const VT_NOT = /befreiung|antrag|rentenversicherung|renteninformation|rentenauskunft|krankmeldung|schaden/i;
+
+function vtBest(docs, folder) {
+  const words = folder.split('/').slice(1).flatMap(p => p.split(/[\s&,-]+/)).map(w => w.toLowerCase())
+    .filter(w => w.length > 3 && !['versicherung', 'versicherungen', 'gesundheit', 'wohnen', 'kommunikation', 'energie'].includes(w));
+  const score = d => {
+    const title = d.title.toLowerCase();
+    let s = 0;
+    if (words.some(w => title.includes(w))) s += 8;
+    const kind = VT_KIND.findIndex(re => re.test(d.title));
+    if (kind >= 0) s += 6 - 2 * kind;
+    if (VT_NOT.test(d.title)) s -= 10;
+    return s;
+  };
+  let best = null;
+  for (const d of docs) if (!best || score(d) > score(best)) best = d;   // newest first: ties stay with the newest
+  return best;
+}
+
+async function openVertrag(target) {
+  Object.assign(Vt, { area: target.area, folder: target.folder, id: target.id || '' });
+  $('vt-title').textContent = t('vt.title', { where: `${frArea(target.area)} · ${target.folder}` });
+  $('vt-msg').textContent = '';
+  let found;
+  try {
+    found = await api(`vertraege/ordner?area=${encodeURIComponent(target.area)}&folder=${encodeURIComponent(target.folder)}`);
+  } catch (e) { toast(esc(errText(e))); return; }
+  Vt.spec = found.vorlage;
+  Vt.docs = found.items;
+  const link = (found.link || '').replace(/\/$/, '');
+  if (!Vt.id) Vt.id = (vtBest(Vt.docs, target.folder) || {}).id || '';
+  $('vt-docs').innerHTML = Vt.docs.map(d => `<label class="vt-doc"><input type="radio" name="vt-doc" value="${esc(d.id)}"${d.id === Vt.id ? ' checked' : ''}>` +
+    `<span class="vt-date">${esc(formatDate(d.date))}</span> <span>${esc(d.title)}</span>` +
+    (d.vorlage === 'vertrag' ? ` <span class="fr-ki">${esc(t('vt.has'))}</span>` : '') +
+    (link ? ` <a class="fd-link" target="_blank" rel="noopener" href="${esc(link)}/#/dok/${encodeURIComponent(d.id)}">${esc(t('vt.view'))}</a>` : '') +
+    '</label>').join('') || `<p class="start-hint">${esc(t('vt.noDocs'))}</p>`;
+  $('vt-docs').querySelectorAll('input').forEach(r => r.addEventListener('change', () => { Vt.id = r.value; vtLoadCurrent(); }));
+  await vtLoadCurrent();
+  $('vt-dlg').showModal();
+}
+
+async function vtLoadCurrent() {
+  let werte = {};
+  if (Vt.id) {
+    try { const rec = await api(`vertraege/dokument/${Vt.id}`); if (rec.vorlage === 'vertrag') werte = rec.werte || {}; } catch { /* none */ }
+  }
+  vtForm(werte);
+}
+
+const vtLabel = f => { const k = 'vt.f.' + f.name; const s = t(k); return s === k ? (f.label || f.name) : s; };
+
+function vtForm(werte) {
+  $('vt-form').innerHTML = Vt.spec.felder.map(f => {
+    const v = werte[f.name] || '';
+    let input;
+    if (f.typ === 'auswahl') {
+      input = `<select class="fd-input" data-f="${esc(f.name)}"><option value=""></option>` +
+        (f.optionen || []).map(o => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(t('fr.iv.' + o) === 'fr.iv.' + o ? o : t('fr.iv.' + o))}</option>`).join('') + '</select>';
+    } else {
+      const type = f.typ === 'datum' ? 'date' : 'text';
+      const shown = f.typ === 'betrag' && v ? Number(v).toLocaleString(LANG, { minimumFractionDigits: 2, useGrouping: false }) : v;
+      input = `<input class="fd-input" type="${type}" data-f="${esc(f.name)}" value="${esc(shown)}"` +
+        (f.typ === 'dauer' ? ` placeholder="${esc(t('vt.ph.dauer'))}"` : '') +
+        (f.typ === 'zahl' ? ' inputmode="numeric"' : '') + '>';
+    }
+    const hint = t('vt.h.' + f.name);
+    return `<label class="vt-row"><span>${esc(vtLabel(f))}</span>${input}` +
+      (hint !== 'vt.h.' + f.name ? `<small class="fr-sub">${esc(hint)}</small>` : '') + '</label>';
+  }).join('');
+}
+
+async function vtAI() {
+  if (!Vt.id) { setMsg($('vt-msg'), t('vt.pick'), false); return; }
+  const btn = $('vt-ai');
+  btn.disabled = true;
+  setMsg($('vt-msg'), t('vt.reading'), true);
+  try {
+    const r = await api(`vertraege/dokument/${Vt.id}/vorschlag`, { method: 'POST' });
+    if (!r.found || !r.vorschlag || r.vorschlag.vorlage !== 'vertrag') { setMsg($('vt-msg'), t('vt.nothing'), false); return; }
+    // what is already typed stays, the proposal fills the rest
+    const now = vtValues();
+    vtForm({ ...r.vorschlag.werte, ...Object.fromEntries(Object.entries(now).filter(([, v]) => v)) });
+    setMsg($('vt-msg'), t('vt.proposed'), true);
+  } catch (e) { setMsg($('vt-msg'), errText(e), false); } finally { btn.disabled = false; }
+}
+
+function vtValues() {
+  return Object.fromEntries([...$('vt-form').querySelectorAll('[data-f]')].map(el => [el.dataset.f, el.value.trim()]));
+}
+
+async function vtSave() {
+  if (!Vt.id) { setMsg($('vt-msg'), t('vt.pick'), false); return; }
+  try {
+    await api(`vertraege/dokument/${Vt.id}`, { method: 'PUT', body: JSON.stringify({ werte: vtValues() }) });
+    $('vt-dlg').close();
+    toast(esc(t('vt.saved')), null, 4000);
+    loadFristen();
+  } catch (e) { setMsg($('vt-msg'), errText(e), false); }
+}
+
+async function vtNone() {
+  if (!confirm(t('vt.noneConfirm', { folder: Vt.folder }))) return;
+  try {
+    await api('vertraege/ordner', { method: 'POST', body: JSON.stringify({ area: Vt.area, folder: Vt.folder }) });
+    $('vt-dlg').close();
+    loadFristen();
+  } catch (e) { setMsg($('vt-msg'), errText(e), false); }
+}
+
+function renderHaushalte() {
+  const list = $('fr-hh-list');
+  list.innerHTML = '';
+  const bereiche = Fr.hh.bereiche || [];
+  Fr.hh.haushalte.forEach((h, i) => {
+    const row = document.createElement('div');
+    row.className = 'fr-hh-row';
+    const taken = new Set(Fr.hh.haushalte.flatMap((o, j) => j === i ? [] : o.areas));
+    row.innerHTML = `<input class="fd-input fr-hh-name" maxlength="60" value="${esc(h.name)}" placeholder="${esc(t('fr.hh.name'))}">` +
+      '<span class="fr-hh-areas">' + bereiche.map(b => `<label class="${taken.has(b.name) ? 'is-taken' : ''}"><input type="checkbox" value="${esc(b.name)}"` +
+        `${h.areas.includes(b.name) ? ' checked' : ''}${taken.has(b.name) ? ' disabled' : ''}> ${esc(b.label)}</label>`).join('') + '</span>' +
+      `<button type="button" class="fd-button fd-button--transparent" aria-label="${esc(t('fr.hh.remove'))}" title="${esc(t('fr.hh.remove'))}">✕</button>`;
+    row.querySelector('.fr-hh-name').addEventListener('input', e => { h.name = e.target.value; });
+    row.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', () => {
+      h.areas = [...row.querySelectorAll('input[type=checkbox]:checked')].map(x => x.value);
+      renderHaushalte();
+    }));
+    row.querySelector('button').addEventListener('click', () => { Fr.hh.haushalte.splice(i, 1); renderHaushalte(); });
+    list.appendChild(row);
+  });
+}
+
+async function saveHaushalte() {
+  try {
+    const body = { haushalte: Fr.hh.haushalte.map(h => ({ name: h.name.trim(), areas: h.areas })).filter(h => h.name) };
+    const saved = await api('haushalte', { method: 'PUT', body: JSON.stringify(body) });
+    Fr.hh = { ...Fr.hh, ...saved };
+    setMsg($('fr-hh-msg'), t('fr.hh.saved'), true);
+    renderHaushalte();
+    loadFristen();
+  } catch (e) { setMsg($('fr-hh-msg'), errText(e), false); }
+}
+
+async function loadOrdnung() {
+  $('ord-msg').textContent = '';
+  let c;
+  try { c = await api('ordnung'); } catch (e) { setMsg($('ord-msg'), errText(e), false); return; }
+  $('ord-url').value = c.url;
+  $('ord-link').value = c.link === c.url ? '' : c.link;
+  $('ord-token').value = '';
+  $('ord-remind').value = c.erinnern || '';
+  $('ord-token-state').textContent = c.token_set ? t('vk.token.set') : t('vk.token.none');
+}
+
+async function saveOrdnung() {
+  const body = { url: $('ord-url').value.trim(), link: $('ord-link').value.trim(), erinnern: $('ord-remind').value.trim() };
+  if ($('ord-token').value.trim()) body.token = $('ord-token').value.trim();
+  try {
+    const c = await api('ordnung', { method: 'PUT', body: JSON.stringify(body) });
+    $('ord-token').value = '';
+    $('ord-token-state').textContent = c.token_set ? t('vk.token.set') : t('vk.token.none');
+    if (c.ready) {
+      const mappen = await api('ordnung/mappen');
+      setMsg($('ord-msg'), t('ord.ok', { n: mappen.length }), true);
+    }
+  } catch (e) { setMsg($('ord-msg'), errText(e), false); }
 }
 
 async function loadVikunja() {
@@ -4903,6 +5762,8 @@ async function openReader(id, page) {
     paintPin($('pdf-pin'), doc);
     $('pdf-pin').onclick = () => togglePin(doc);
     $('pdf-menu').onclick = () => docMenu($('pdf-menu'), doc);
+    $('pdf-ai').hidden = !aiFor(doc);
+    $('pdf-ai').onclick = () => openAiTask(doc);
     paintDone();
     loadToc(doc);
     buildSheets();
@@ -5142,7 +6003,9 @@ async function renderPage(box, doc, text) {
   const code = [...box.querySelectorAll('pre > code')];
   const charts = code.filter(c => c.classList.contains('language-mermaid'));
   const maps = code.filter(c => c.classList.contains('language-geojson'));
-  const plain = code.filter(c => /\blanguage-/.test(c.className) && !charts.includes(c) && !maps.includes(c));
+  const tables = code.filter(c => c.classList.contains('language-ordnung'));
+  const plain = code.filter(c => /\blanguage-/.test(c.className) && !charts.includes(c) && !maps.includes(c) && !tables.includes(c));
+  if (tables.length) drawOrdnung(tables);
   if (charts.length) drawCharts(charts);
   if (maps.length) drawMaps(maps);
   if (plain.length) colourCode(plain);
@@ -5344,6 +6207,184 @@ async function drawMaps(codes) {
   }
 }
 
+// ```ordnung shows the Aufstellung of a Mappe from Ordnung!, live, with the reader's own rights there:
+//   mappe: Führerschein Hanna
+//   filter: +Bezahlt            (optional: only documents with / -without this tag)
+//   spalten: leistung, betrag   (optional: these fields only, in this order)
+// A single line without "mappe:" is the Mappe's name. Wissen! asks Ordnung! on the server; the key
+// never reaches the browser.
+function parseOrdnungBlock(src) {
+  const spec = { mappe: '', filter: '', spalten: [] };
+  const lines = src.split('\n').map(l => l.trim()).filter(Boolean);
+  for (const line of lines) {
+    const m = /^(mappe|filter|spalten)\s*:\s*(.*)$/i.exec(line);
+    if (!m) { if (!spec.mappe && lines.length === 1) spec.mappe = line; continue; }
+    const key = m[1].toLowerCase();
+    if (key === 'spalten') spec.spalten = m[2].split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+    else spec[key] = m[2].trim();
+  }
+  return spec;
+}
+
+const ordDate = d => new Date(d + 'T12:00').toLocaleDateString(LANG, { day: '2-digit', month: '2-digit', year: 'numeric' });
+const ordMoney = cents => (cents / 100).toLocaleString(LANG, { style: 'currency', currency: 'EUR' });
+const ordCents = v => { const n = Number(v); return Number.isFinite(n) ? Math.round(n * 100) : null; };
+
+function ordCell(value, typ) {
+  if (value == null || value === '') return '';
+  if (typ === 'betrag') { const c = ordCents(value); return c == null ? esc(value) : esc(ordMoney(c)); }
+  if (typ === 'datum' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return esc(ordDate(value));
+  return esc(value);
+}
+
+async function drawOrdnung(codes) {
+  for (const code of codes) {
+    const fig = document.createElement('figure');
+    fig.className = 'ord-block';
+    fig.dataset.src = code.textContent;
+    code.parentElement.replaceWith(fig);
+    const spec = parseOrdnungBlock(fig.dataset.src);
+    if (!spec.mappe) { blockFailed(fig, 'ord.noMappe'); continue; }
+    fig.innerHTML = `<p class="chart__note">${esc(t('ord.loading', { name: spec.mappe }))}</p>`;
+    let table;
+    try { table = await api('ordnung/aufstellung?name=' + encodeURIComponent(spec.mappe)); } catch (e) {
+      fig.classList.add('chart--failed');
+      fig.innerHTML = `<p class="chart__note">${esc(t('ord.failed', { name: spec.mappe }))} ${esc(errText(e))}</p>`;
+      continue;
+    }
+    renderOrdnung(fig, spec, table);
+  }
+}
+
+function renderOrdnung(fig, spec, table) {
+  let rows = table.zeilen || [];
+  const tag = spec.filter.replace(/^[+-]/, '');
+  if (tag) {
+    const want = !spec.filter.startsWith('-');
+    rows = rows.filter(r => (r.tags || []).includes(tag) === want);
+  }
+  let cols = table.spalten || [];
+  if (spec.spalten.length) {
+    cols = spec.spalten.map(n => cols.find(c => c.name === n || c.label.toLowerCase() === n)).filter(Boolean);
+  }
+  const link = (table.link || '').replace(/\/$/, '');
+  const sums = cols.map(c => {
+    if (c.typ !== 'betrag') return null;
+    let cents = 0, n = 0;
+    rows.forEach(r => { const v = ordCents((r.werte || {})[c.name]); if (v != null) { cents += v; n++; } });
+    return { cents, n };
+  });
+  const head = `<tr><th>${esc(t('ord.date'))}</th><th>${esc(t('ord.doc'))}</th>` +
+    cols.map(c => `<th class="${c.typ === 'betrag' ? 'ord-num' : ''}">${esc(c.label)}</th>`).join('') + '</tr>';
+  const body = rows.map((r, ri) => {
+    const title = link ? `<a href="${esc(link)}/#/dok/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title);
+    return `<tr><td class="ord-date">${r.date ? esc(ordDate(r.date)) : ''}</td><td>${title}</td>` +
+      cols.map((c, ci) => `<td class="${c.typ === 'betrag' ? 'ord-num' : ''}" data-r="${ri}" data-c="${ci}">${ordCell((r.werte || {})[c.name], c.typ)}</td>`).join('') + '</tr>';
+  }).join('');
+  const withSum = sums.some(Boolean);
+  const counted = Math.max(0, ...sums.filter(Boolean).map(x => x.n));
+  const sumLabel = counted < rows.length ? t('ord.sumOf', { n: counted, m: rows.length }) : t('ord.sum');
+  const foot = withSum ? `<tr><td></td><td>${esc(sumLabel)}</td>` +
+    sums.map(x => `<td class="ord-num">${x ? esc(ordMoney(x.cents)) : ''}</td>`).join('') + '</tr>' : '';
+  const when = new Date().toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
+  const src = link ? `<a href="${esc(link)}/" target="_blank" rel="noopener">Ordnung!</a>` : 'Ordnung!';
+  fig.innerHTML = rows.length
+    ? `<div class="ord-wrap"><table class="ord-table"><thead>${head}</thead><tbody>${body}</tbody>` +
+      (foot ? `<tfoot>${foot}</tfoot>` : '') + '</table></div>'
+    : `<p class="chart__note">${esc(t('ord.empty'))}</p>`;
+  const cap = document.createElement('figcaption');
+  cap.className = 'ord-cap';
+  cap.innerHTML = t(rows.length === 1 ? 'ord.caption1' : 'ord.caption', { name: esc(table.mappe || spec.mappe), n: rows.length, src, when: esc(when) }) +
+    (tag ? ' · ' + esc(t(spec.filter.startsWith('-') ? 'ord.without' : 'ord.with', { tag })) : '') +
+    (table.writable && rows.length ? ' · ' + esc(t('ord.editHint')) : '');
+  fig.append(cap);
+  Object.assign(fig, { _spec: spec, _table: table });
+  if (table.writable) ordEditable(fig, rows, cols);
+}
+
+// A cell of the table can be changed where the person may write in Ordnung!: click (or Enter),
+// type, Enter saves, Esc leaves it. Ordnung! stays where the value lives; the table is fetched anew.
+function ordEditable(fig, rows, cols) {
+  fig.classList.add('ord-block--edit');
+  fig.querySelectorAll('td[data-c]').forEach(td => {
+    td.tabIndex = 0;
+    td.title = t('ord.editTip');
+    const start = () => { if (!td.querySelector('input')) ordEditCell(fig, td, rows[td.dataset.r], cols[td.dataset.c]); };
+    td.addEventListener('click', start);
+    td.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target === td) { ev.preventDefault(); start(); } });
+  });
+}
+
+function ordInputValue(value, typ) {
+  if (!value) return '';
+  if (typ === 'betrag') {
+    const c = ordCents(value);
+    return c == null ? value : (c / 100).toLocaleString(LANG, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  }
+  if (typ === 'datum' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return ordDate(value);
+  return value;
+}
+
+function ordEditCell(fig, td, row, col) {
+  const before = ordInputValue((row.werte || {})[col.name] || '', col.typ);
+  const input = document.createElement('input');
+  input.className = 'fd-input ord-input';
+  input.value = before;
+  input.setAttribute('aria-label', `${col.label} – ${row.title}`);
+  if (col.typ === 'betrag' || col.typ === 'zahl') input.inputMode = 'decimal';
+  td.textContent = '';
+  td.appendChild(input);
+  input.focus();
+  input.select();
+  let done = false;
+  const finish = async save => {
+    if (done) return;
+    done = true;
+    if (!save || input.value.trim() === before) { renderOrdnung(fig, fig._spec, fig._table); return; }
+    input.disabled = true;
+    try {
+      const r = await api('ordnung/feld', { method: 'PUT', body: JSON.stringify({ dok: row.id, feld: col.name,
+        wert: input.value.trim(), typ: col.typ, titel: row.title, label: col.label }) });
+      const f = (r.felder || [])[0] || {};
+      toast(esc(t('ord.saved', { field: col.label, doc: row.title, value: ordPlain(f.neu, col.typ) || t('ord.emptyValue') })),
+        { label: t('ord.undo'), run: undoOrdnung }, 12000);
+    } catch (e) {
+      toast(esc(errText(e)), null, 12000);
+    }
+    reloadOrdnung(fig);
+  };
+  input.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); finish(false); }
+  });
+  input.addEventListener('blur', () => finish(true));
+}
+
+// a value as plain text, for messages and the AI's proposal
+function ordPlain(value, typ) {
+  if (value == null || value === '') return '';
+  if (typ === 'betrag') { const c = ordCents(value); return c == null ? String(value) : ordMoney(c); }
+  if (typ === 'datum' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return ordDate(value);
+  return String(value);
+}
+
+async function reloadOrdnung(fig) {
+  const spec = fig._spec || parseOrdnungBlock(fig.dataset.src);
+  if (!spec.mappe) return;
+  try { renderOrdnung(fig, spec, await api('ordnung/aufstellung?name=' + encodeURIComponent(spec.mappe))); }
+  catch (e) { toast(esc(errText(e))); }
+}
+
+// "Rückgängig": the values before the person's last change made here (a cell or the AI) go back
+// to Ordnung! – except where somebody changed the field since.
+async function undoOrdnung() {
+  let r;
+  try { r = await api('ordnung/rueckgaengig', { method: 'POST' }); } catch (e) { toast(esc(errText(e))); return; }
+  const back = (r.zurueck || []).length, skipped = (r.uebersprungen || []).length;
+  toast(esc(skipped ? t('ord.undoneSome', { n: back, all: back + skipped }) : t(back === 1 ? 'ord.undone' : 'ord.undoneN', { n: back })), null, 10000);
+  document.querySelectorAll('figure.ord-block').forEach(fig => reloadOrdnung(fig));
+}
+
 function blockFailed(fig, key) {
   fig.classList.add('chart--failed');
   fig.classList.remove('geomap');
@@ -5437,6 +6478,8 @@ async function openPageView(id, anchor = '') {
     $('page-pin').onclick = () => togglePin(doc);
     $('page-edit').hidden = !canWrite(doc);
     $('page-menu').onclick = () => docMenu($('page-menu'), doc);
+    $('page-ai').hidden = !aiFor(doc);
+    $('page-ai').onclick = () => openAiTask(doc);
     $('page-meta').textContent = [doc.date ? formatDate(doc.date) : '', ...(doc.page_tags || []).map(x => '#' + x)]
       .filter(Boolean).join(' · ');
     await paintPageView();
@@ -5457,6 +6500,7 @@ function paintPageView() {
 
 function initPage() {
   $('mcp-on').addEventListener('change', saveMcp);
+  initAiTask();
   initEdit();
   initVersions();
   $('page-source').addEventListener('click', () => { Page.source = !Page.source; paintPageView(); });

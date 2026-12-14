@@ -425,6 +425,8 @@ I18N.fr = {
   "ed.saved": "Enregistré",
   "ed.saving": "Enregistrement …",
   "ed.discard": "Abandonner les modifications non enregistrées ?",
+  "live.changed": "Cette page a été modifiée ailleurs entre-temps.",
+  "live.gone": "Cette page a été déplacée ou supprimée ailleurs entre-temps.",
   "page.chartError": "Le diagramme ne peut pas être dessiné – voici son texte.",
   "page.chartZoom": "Toucher : taille réelle, ou de nouveau ajusté à la largeur",
   "page.mapError": "La carte ne peut pas être dessinée – voici son texte.",

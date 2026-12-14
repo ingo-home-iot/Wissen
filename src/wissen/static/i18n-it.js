@@ -425,6 +425,8 @@ I18N.it = {
   "ed.saved": "Salvato",
   "ed.saving": "Salvataggio …",
   "ed.discard": "Scartare le modifiche non salvate?",
+  "live.changed": "Nel frattempo questa pagina è stata modificata altrove.",
+  "live.gone": "Nel frattempo questa pagina è stata spostata o eliminata altrove.",
   "page.chartError": "Il diagramma non può essere disegnato – ecco il suo testo.",
   "page.chartZoom": "Tocca: dimensione reale, o di nuovo adattato alla larghezza",
   "page.mapError": "La mappa non può essere disegnata – ecco il suo testo.",

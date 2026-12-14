@@ -70,6 +70,7 @@
                data-i18n-placeholder="search.placeholder" placeholder="Suchen …">
       </div>
       <div class="fd-shellbar__group fd-shellbar__group--actions">
+        <a id="btn-fristen" class="fd-button fd-shellbar__button shell-fristen" href="#/fristen" hidden data-i18n-title="fr.open" title="Fristen &amp; Verträge"><span data-i18n="fr.short">Fristen</span></a>
         <button id="btn-theme" class="fd-button fd-shellbar__button" type="button" aria-label="Theme">&#9680;</button>
         <button id="btn-update" class="fd-button fd-shellbar__button upd-btn" type="button" hidden></button>
         <a id="btn-settings" class="fd-button fd-shellbar__button" href="#/einstellungen/konto" aria-label="Einstellungen" data-i18n-title="set.title">&#9881;</a>
@@ -237,6 +238,56 @@
       </div>
     </div>
 
+    <div id="fristenpage" class="startpage" hidden>
+      <div class="start-inner fr-inner">
+        <div class="start-head">
+          <h2 class="fd-title fd-title--h4" data-i18n="fr.title">Fristen &amp; Verträge</h2>
+          <a href="#/" class="start-all" data-i18n="set.back">← Zurück zum Archiv</a>
+        </div>
+        <p class="start-hint fr-page" data-i18n="fr.page"></p>
+        <details class="fr-help">
+          <summary data-i18n="fr.help">So funktioniert das</summary>
+          <ol>
+            <li data-i18n="fr.help.1"></li>
+            <li data-i18n="fr.help.2"></li>
+            <li data-i18n="fr.help.3"></li>
+            <li data-i18n="fr.help.4"></li>
+            <li data-i18n="fr.help.5"></li>
+            <li data-i18n="fr.help.6"></li>
+            <li data-i18n="fr.help.7"></li>
+          </ol>
+        </details>
+        <div class="fr-tabs" role="tablist">
+          <a class="fr-tab" href="#/fristen" data-tab="fristen" data-i18n="fr.tab.fristen">Fristen</a>
+          <a class="fr-tab" href="#/fristen/versicherungen" data-tab="versicherungen" data-i18n="fr.tab.vers">Versicherungen</a>
+          <a class="fr-tab" href="#/fristen/kommunikation" data-tab="kommunikation" data-i18n="fr.tab.komm">Kommunikation</a>
+          <a class="fr-tab" href="#/fristen/energie" data-tab="energie" data-i18n="fr.tab.energie">Energie &amp; Wasser</a>
+          <a class="fr-tab" href="#/fristen/vertraege" data-tab="vertraege" data-i18n="fr.tab.vertr">Alle Verträge</a>
+          <span class="fr-tools">
+            <select id="fr-days" class="fd-input fr-days" data-i18n-title="fr.days" aria-label="Zeitraum">
+              <option value="30" data-i18n="fr.d30">30 Tage</option>
+              <option value="90" data-i18n="fr.d90">3 Monate</option>
+              <option value="180" data-i18n="fr.d180">6 Monate</option>
+              <option value="365" data-i18n="fr.d365">1 Jahr</option>
+              <option value="1100" data-i18n="fr.dall">Alle</option>
+            </select>
+            <button id="fr-hh" class="fd-button fd-button--transparent" type="button" hidden data-i18n="fr.hh">Haushalte …</button>
+          </span>
+        </div>
+        <div id="fr-hh-card" class="fr-hh-card" hidden>
+          <p class="start-hint" data-i18n="fr.hh.intro"></p>
+          <div id="fr-hh-list"></div>
+          <div class="fr-hh-actions">
+            <button id="fr-hh-add" class="fd-button fd-button--transparent" type="button" data-i18n="fr.hh.add">+ Haushalt</button>
+            <button id="fr-hh-save" class="fd-button fd-button--emphasized" type="button" data-i18n="fr.hh.save">Haushalte speichern</button>
+            <span id="fr-hh-msg" class="form-msg" role="status"></span>
+          </div>
+        </div>
+        <p id="fr-intro" class="start-hint"></p>
+        <div id="fr-content"></div>
+      </div>
+    </div>
+
     <div id="trashpage" class="startpage" hidden>
       <div class="start-inner">
         <div class="start-head">
@@ -275,6 +326,7 @@
         <button id="pdf-done" class="fd-button fd-button--transparent" type="button" aria-pressed="false" data-i18n="rd.done">Gelesen</button>
         <button id="pdf-pin" class="fd-button fd-button--transparent pin-btn" type="button" aria-pressed="false">&#9734;</button>
         <a id="pdf-download" class="fd-button fd-button--transparent" data-i18n="pv.download">Herunterladen</a>
+        <button id="pdf-ai" class="fd-button fd-button--transparent" type="button" hidden data-i18n="kt.btn" data-i18n-title="kt.tipPdf">KI</button>
         <button id="pdf-menu" class="fd-button fd-button--transparent" type="button" data-i18n-title="ed.menu" aria-label="Mehr">&#8943;</button>
       </div>
       <div class="pdf-main">
@@ -299,6 +351,7 @@
         <span class="spacer"></span>
         <label class="zoom" data-i18n-title="zoom.tip"><span class="zoom__a" aria-hidden="true">A</span><input type="range" class="zoom__range" min="80" max="250" step="10" value="100" aria-label="Schriftgröße"><span class="zoom__a zoom__a--big" aria-hidden="true">A</span></label>
         <label class="zoom" data-i18n-title="width.tip"><span class="zoom__w" aria-hidden="true"></span><input type="range" class="width__range" min="40" max="100" step="5" value="85" aria-label="Lesebreite"><span class="zoom__w zoom__w--wide" aria-hidden="true"></span></label>
+        <button id="page-ai" class="fd-button fd-button--transparent" type="button" hidden data-i18n="kt.btn" data-i18n-title="kt.tip">KI</button>
         <button id="page-edit" class="fd-button fd-button--emphasized" type="button" hidden data-i18n="ed.edit">Bearbeiten</button>
         <button id="page-pin" class="fd-button fd-button--transparent pin-btn" type="button" aria-pressed="false">&#9734;</button>
         <button id="page-source" class="fd-button fd-button--transparent" type="button" aria-pressed="false" data-i18n="page.source">Markdown</button>
@@ -743,6 +796,33 @@
               </div>
             </div>
 
+            <div class="set-sub ord-card">
+              <h4 class="fd-title fd-title--h5 set-subtitle" data-i18n="ord.title">Aufstellungen aus Ordnung!</h4>
+              <p class="set-intro" data-i18n="ord.hint">Ein Codeblock ```ordnung mit der Zeile „mappe: Name“ zeigt die Aufstellung einer Mappe aus Ordnung! – live, mit den Rechten der Person, die die Seite liest (gleicher Benutzername in beiden Apps). Den Schlüssel legst du in Ordnung! unter Einstellungen → Verbindungen an, mit dem Recht „Andere App“. Er bleibt auf diesem Server.</p>
+              <div class="set-row">
+                <label class="fd-form-label" for="ord-url" data-i18n="ord.url">Adresse</label>
+                <div class="set-field"><input class="fd-input" id="ord-url" placeholder="https://ordnung.example.org" autocomplete="off"></div>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="ord-link" data-i18n="ord.link">Adresse für Links (falls anders)</label>
+                <div class="set-field"><input class="fd-input" id="ord-link" autocomplete="off"></div>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="ord-token" data-i18n="ord.token">Schlüssel</label>
+                <div class="set-field"><input class="fd-input" id="ord-token" type="password" autocomplete="new-password" data-bwignore="true"></div>
+                <p id="ord-token-state" class="set-hint"></p>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="ord-remind" data-i18n="ord.remind">Erinnerungen per ntfy für</label>
+                <div class="set-field"><input class="fd-input" id="ord-remind" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+                <p class="set-hint" data-i18n="ord.remind.hint"></p>
+              </div>
+              <div class="set-actions">
+                <button id="ord-save" class="fd-button fd-button--emphasized" type="button" data-i18n="vk.save">Speichern und prüfen</button>
+                <span id="ord-msg" class="form-msg" role="status"></span>
+              </div>
+            </div>
+
             <div class="set-sub">
               <h4 class="fd-title fd-title--h5 set-subtitle" data-i18n="api.ref">Beschreibung aller Endpunkte</h4>
               <p class="set-intro" data-i18n="api.ref.hint">Wissen! beschreibt seine API selbst: jeder Endpunkt mit Parametern und Antwort, direkt im Browser ausprobierbar (mit deiner Anmeldung).</p>
@@ -894,6 +974,26 @@
     </div>
   </section>
 
+  <dialog id="vt-dlg" class="ai-dlg ed-dlg vt-dlg" aria-labelledby="vt-title">
+    <form method="dialog" class="vt-dlg-form">
+      <h4 id="vt-title" class="fd-title fd-title--h5"></h4>
+      <p class="start-hint" data-i18n="vt.step1"></p>
+      <div id="vt-docs" class="vt-docs"></div>
+      <p class="start-hint" data-i18n="vt.step2"></p>
+      <div class="vt-ai-row">
+        <button id="vt-ai" class="fd-button" type="button" data-i18n="vt.ai">KI-Vorschlag holen</button>
+        <span id="vt-msg" class="form-msg" role="status"></span>
+      </div>
+      <div id="vt-form" class="vt-form"></div>
+      <div class="qr-actions vt-actions">
+        <button id="vt-none" class="fd-button fd-button--transparent" type="button" data-i18n="vt.none">Kein Vertrag – Ordner ausblenden</button>
+        <span class="spacer"></span>
+        <button id="vt-cancel" class="fd-button fd-button--transparent" type="button" data-i18n="vt.cancel">Abbrechen</button>
+        <button id="vt-save" class="fd-button fd-button--emphasized" type="button" data-i18n="vt.save">Übernehmen</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="mt-dlg" class="ai-dlg ed-dlg mt-dlg" aria-labelledby="mt-title">
     <form method="dialog" class="mt-form">
       <h4 id="mt-title" class="fd-title fd-title--h5"></h4>
@@ -904,6 +1004,39 @@
         <span class="spacer"></span>
         <button class="fd-button fd-button--transparent" value="close" data-i18n="ver.close">Schließen</button>
         <button id="mt-create" class="fd-button fd-button--emphasized" type="button" data-i18n="mt.create">In Vikunja anlegen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="kt-dlg" class="ai-dlg ed-dlg kt-dlg" aria-labelledby="kt-title">
+    <form method="dialog" class="kt-form">
+      <h4 id="kt-title" class="fd-title fd-title--h5"></h4>
+      <p id="kt-intro" class="set-hint"></p>
+      <textarea id="kt-task" class="fd-input kt-task" rows="3" maxlength="2000" data-i18n-title="kt.keys"></textarea>
+      <div class="kt-run">
+        <span id="kt-busy" class="set-hint" role="status"></span>
+        <span class="spacer"></span>
+        <button id="kt-go" class="fd-button fd-button--emphasized" type="button" data-i18n="kt.go">Ausführen</button>
+      </div>
+      <div id="kt-result" class="kt-result" hidden>
+        <p id="kt-answer" class="kt-answer"></p>
+        <div id="kt-diff-box" class="kt-box" hidden>
+          <label class="kt-head"><input id="kt-text-on" type="checkbox" checked> <span data-i18n="kt.textHead">Seitentext ändern</span></label>
+          <p class="ver-legend" data-i18n="kt.legend"></p>
+          <div id="kt-diff" class="kt-diff ver-view--diff"></div>
+        </div>
+        <div id="kt-fields-box" class="kt-box" hidden>
+          <p class="kt-head" data-i18n="kt.fieldsHead">Felder in Ordnung! ändern</p>
+          <div class="ord-wrap"><table id="kt-fields" class="ord-table kt-fields"></table></div>
+          <p class="set-hint" data-i18n="kt.undoHint"></p>
+        </div>
+        <p id="kt-cost" class="set-hint kt-cost"></p>
+      </div>
+      <p id="kt-msg" class="form-msg" role="status"></p>
+      <div class="qr-actions">
+        <span class="spacer"></span>
+        <button class="fd-button fd-button--transparent" value="close" data-i18n="ver.close">Schließen</button>
+        <button id="kt-apply" class="fd-button fd-button--emphasized" type="button" hidden data-i18n="kt.apply">Übernehmen</button>
       </div>
     </form>
   </dialog>

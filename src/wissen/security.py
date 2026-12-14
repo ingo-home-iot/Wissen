@@ -481,6 +481,26 @@ class Notifier:
         return None
 
 
+def push_text(store: SecurityStore, title: str, body: str, *, priority: int = 3, tags: str = "calendar") -> str | None:
+    """A push with a text of its own (deadline reminders); waits for the answer. None = sent."""
+    config = store.load()
+    if not config.ntfy_url:
+        return "not configured"
+    request = urllib.request.Request(config.ntfy_url, data=body.encode("utf-8"), method="POST")
+    request.add_header("Title", "=?UTF-8?B?" + base64.b64encode(title.encode()).decode() + "?=")
+    request.add_header("Priority", str(priority))
+    request.add_header("Tags", tags)
+    if config.ntfy_token:
+        request.add_header("Authorization", "Bearer " + config.ntfy_token)
+    try:
+        with urllib.request.urlopen(request, timeout=10) as res:
+            res.read()
+        return None
+    except Exception as exc:  # noqa: BLE001
+        log.warning("ntfy: %s", exc)
+        return str(exc)
+
+
 def describe_agent(agent: str) -> str:
     """Short, human description of a browser: "Safari · iPhone"."""
     a = agent or ""

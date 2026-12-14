@@ -15,32 +15,34 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi import Depends, FastAPI, HTTPException, Path as FPath, Query, Request, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from . import __version__, outbound
 from .ai import AIError, AIService
+from .changes import Changes, topics_for
 from .apikeys import ApiKeyStore, KeyError_
 from .auth import (User, client_ip, cookie_name, current_user, is_external, is_https,
                    require_admin, session_token)
 from .config import Settings, load_settings
-from . import ask, docops, links
+from . import ask, auftrag, docops, links
 from .docops import DocOpError
 from .index import Index, on_disk, sha256_file
 from .pages import head_block, new_id, read_head, set_head
 from .prefs import PrefsStore
 from .security import (
     BodyLimit, DEFAULT_INTERNAL, LoginGuard, Networks, Notifier, SecurityStore, SessionStore, describe_agent,
-                       normalise_networks, otpauth_uri, qr_data_uri)
+                       normalise_networks, push_text, otpauth_uri, qr_data_uri)
 from .storage import StorageError, StorageService, path_status
 from .system import SystemConfig, SystemStore
 from .versionspruefung import UpdateCheck
 from .tags import TagError, TagStore
 from .inbox import INBOX_NAME, InboxError, InboxService
 from .toc import TocStore
+from .ordnung import OrdnungError, OrdnungService, remind as remind_deadlines
 from .vikunja import SYSTEM as MAINTENANCE_SYSTEM, TEXT_CHARS as MAINTENANCE_CHARS, VikunjaError, VikunjaService, parse_tasks
 from .textextract import extract, render_thumb, tesseract_available
 from .users import UserError, UserStore
@@ -257,6 +259,53 @@ class VikunjaChange(BaseModel):
     project_title: str | None = Field(None, max_length=200)
 
 
+class OrdnungChange(BaseModel):
+    url: str | None = Field(None, max_length=300)
+    link: str | None = Field(None, max_length=300)
+    token: str | None = Field(None, max_length=500)
+    clear_token: bool = False
+    erinnern: str | None = Field(None, max_length=60)
+
+
+class VertragIn(BaseModel):
+    werte: dict[str, str] = Field(default_factory=dict)
+
+
+class FeldIn(BaseModel):
+    dok: str = Field(pattern="^[0-9a-f]{6,64}$")
+    feld: str = Field(min_length=1, max_length=40)
+    wert: str = Field("", max_length=500)
+    typ: str = Field("text", max_length=10)
+    titel: str = Field("", max_length=300)
+    label: str = Field("", max_length=100)
+
+
+class AuftragIn(BaseModel):
+    auftrag: str = Field(min_length=1, max_length=2000)
+
+
+class AuftragApply(BaseModel):
+    auftrag: str = Field("", max_length=2000)
+    text: str | None = Field(None, max_length=5_000_000, description="the new page text without its head block")
+    base_version: str | None = Field(None, max_length=64)
+    felder: list[FeldIn] = Field(default_factory=list, max_length=200)
+
+
+class KeinVertragIn(BaseModel):
+    area: str = Field(min_length=1, max_length=60)
+    folder: str = Field(min_length=1, max_length=500)
+    kein_vertrag: bool = True
+
+
+class HaushaltIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    areas: list[str] = Field(default_factory=list, max_length=50)
+
+
+class HaushalteIn(BaseModel):
+    haushalte: list[HaushaltIn] = Field(default_factory=list, max_length=30)
+
+
 class MaintenanceTask(BaseModel):
     title: str = Field(min_length=1, max_length=250)
     every_days: int | None = Field(None, ge=1, le=3660)
@@ -293,6 +342,7 @@ def _worker(app: FastAPI, stop: threading.Event) -> None:
     except OSError:
         pass
     last_full = 0.0
+    inbox_count: int | None = None
     while not stop.is_set():
         config = app.state.system.load()       # changeable under Settings → System while running
         full = app.state.full_scan.is_set() or time.time() - last_full >= max(1, config.rescan_minutes) * 60
@@ -301,7 +351,10 @@ def _worker(app: FastAPI, stop: threading.Event) -> None:
                 app.state.full_scan.clear()
                 last_full = time.time()
                 index: Index = app.state.index
-                log.info("scan: %s", index.scan())
+                scanned = index.scan()
+                log.info("scan: %s", scanned)
+                if scanned.get("added") or scanned.get("updated") or scanned.get("removed"):
+                    app.state.changes.notify("docs", "inbox")   # changed outside: Finder, sync, _Eingang
                 purged = docops.purge_trash(index.archive, app.state.storage.load().trash_days)
                 if purged:
                     log.info("trash: %s files older than the limit removed for good", purged)
@@ -310,13 +363,32 @@ def _worker(app: FastAPI, stop: threading.Event) -> None:
                     log.info("texts extracted: %s, status %s", done, index.text_status())
         except Exception:  # noqa: BLE001 - keep the loop alive
             log.exception("background work failed")
+        try:            # files put into the inbox folder by hand: open pages show the new count
+            waiting = app.state.inbox.count()
+            if waiting != inbox_count:
+                if inbox_count is not None:
+                    app.state.changes.notify("inbox")
+                inbox_count = waiting
+        except Exception:  # noqa: BLE001
+            log.exception("inbox: counting failed")
         try:            # "Eingang automatisch vorsortieren": every round, not only with a full scan
             areas = [a["name"] for a in app.state.index.areas()]
             asked = app.state.inbox.auto_ai(app.state.ai, lambda: app.state.inbox_ai_args(areas))
             if asked:
                 log.info("inbox: AI asked for %s file(s)", asked)
+                app.state.changes.notify("inbox")
         except Exception:  # noqa: BLE001
             log.exception("inbox: automatic AI failed")
+        today = time.strftime("%Y-%m-%d")
+        if app.state.reminded != today and time.localtime().tm_hour >= 8:     # once a day, not at night
+            app.state.reminded = today
+            try:
+                sent = remind_deadlines(app.state.ordnung, lambda title, body, priority: push_text(
+                    app.state.security, title, body, priority=priority), app.state.fristen_sent)
+                if sent:
+                    log.info("fristen: %d reminder(s) sent", sent)
+            except Exception:  # noqa: BLE001 - Ordnung! away or not set up: try again tomorrow
+                log.exception("fristen: reminders failed")
         if config.rescan_minutes <= 0:
             return
         app.state.wake.wait(WAKE_SECONDS)
@@ -338,6 +410,7 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
             threading.Thread(target=app.state.update_check.run, args=(stop,), daemon=True).start()
         yield
         stop.set()
+        app.state.changes.closing.set()          # open event streams end
         app.state.wake.set()
 
     app = FastAPI(
@@ -374,6 +447,7 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
         ocr=settings.ocr, ocr_lang=settings.ocr_lang, ocr_max_pages=settings.ocr_max_pages,
         rescan_minutes=settings.rescan_minutes, text_workers=settings.text_workers))
     app.state.wake = threading.Event()
+    app.state.changes = Changes()
     app.state.update_check = UpdateCheck("wissen", __version__, settings.data)
     app.state.ai = AIService(settings.data / "ai.json")
     app.state.tags = TagStore(settings.data / "tags.json")
@@ -391,6 +465,9 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
     app.state.make_extractor = make_extractor
     inbox_env = os.environ.get("WISSEN_INBOX", "").strip()
     app.state.vikunja = VikunjaService(settings.data / "vikunja.json")
+    app.state.ordnung = OrdnungService(settings.data / "ordnung.json")
+    app.state.fristen_sent = settings.data / "fristen.json"
+    app.state.reminded = ""
     app.state.toc = TocStore(settings.data / "toc")
     app.state.inbox = InboxService(app.state.index, Path(inbox_env).resolve() if inbox_env else None,
                                    settings.data / "inbox-ai.json")
@@ -662,6 +739,222 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
             return app.state.vikunja.projects()
         except VikunjaError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    # ------------------------------------------------------------- ordnung!
+    # A ```ordnung block on a page shows a Mappe's Aufstellung. The browser asks Wissen!, Wissen!
+    # asks Ordnung! with its own key on behalf of the person signed in here (same user name).
+
+    @app.get("/api/ordnung", tags=["ordnung"])
+    def get_ordnung(user: User = Depends(require_admin)):
+        return app.state.ordnung.load().public()
+
+    @app.put("/api/ordnung", tags=["ordnung"])
+    def put_ordnung(body: OrdnungChange, user: User = Depends(require_admin)):
+        try:
+            return app.state.ordnung.update(body.url, body.token, body.link, body.clear_token, body.erinnern).public()
+        except OrdnungError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/ordnung/mappen", tags=["ordnung"])
+    def ordnung_mappen(user: User = Depends(current_user)):
+        """The Mappen the signed-in person may see in Ordnung! – also the connection test."""
+        try:
+            return app.state.ordnung.mappen(user.name)
+        except OrdnungError as exc:
+            raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+
+    @app.get("/api/ordnung/aufstellung", tags=["ordnung"])
+    def ordnung_aufstellung(name: str = Query(..., min_length=1, max_length=200),
+                            user: User = Depends(current_user)):
+        try:
+            return app.state.ordnung.aufstellung(user.name, name)
+        except OrdnungError as exc:
+            raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+
+    # ------------------------------------------------------------- fristen & verträge
+    # The rubric "Fristen": deadlines, insurances and contracts from the contract fields at Ordnung!'s
+    # documents. Ordnung! keeps and computes, Wissen! shows; every call runs as the person signed in.
+
+    def _ordnung(call):
+        try:
+            return call()
+        except OrdnungError as exc:
+            raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+
+    @app.get("/api/fristen", tags=["fristen"])
+    def fristen(tage: int = Query(180, ge=7, le=1100), user: User = Depends(current_user)):
+        """Deadlines per household: cancel by, contract end, unpaid bills, warranty."""
+        return _ordnung(lambda: app.state.ordnung.fristen(user.name, tage))
+
+    @app.get("/api/vertraege", tags=["fristen"])
+    def vertraege(nur: str = Query("", pattern="^(|versicherungen|kommunikation|energie)$"),
+                  user: User = Depends(current_user)):
+        """Contracts per household with the yearly sum; for one kind (insurances, Kommunikation, Energie &
+        Wasser) also its folders without data."""
+        return _ordnung(lambda: app.state.ordnung.vertraege(user.name, nur))
+
+    @app.get("/api/vertraege/ordner", tags=["fristen"])
+    def vertrag_ordner(area: str = Query(..., max_length=60), folder: str = Query(..., max_length=500),
+                       user: User = Depends(current_user)):
+        """The documents of one Ordnung! folder and the fields of a contract – to fill one in."""
+        return _ordnung(lambda: {**app.state.ordnung.ordner(user.name, area, folder),
+                                 "vorlage": app.state.ordnung.vorlage(user.name)})
+
+    @app.post("/api/vertraege/ordner", tags=["fristen"])
+    def vertrag_ordner_hide(body: KeinVertragIn, user: User = Depends(current_user)):
+        """A folder that holds no contract to keep track of is hidden – or shown again."""
+        return _ordnung(lambda: app.state.ordnung.kein_vertrag(user.name, body.area, body.folder, body.kein_vertrag))
+
+    @app.get("/api/vertraege/dokument/{doc_id}", tags=["fristen"])
+    def vertrag_get(doc_id: str = FPath(..., pattern="^[0-9a-f]{6,64}$"), user: User = Depends(current_user)):
+        return _ordnung(lambda: app.state.ordnung.felder(user.name, doc_id))
+
+    @app.put("/api/vertraege/dokument/{doc_id}", tags=["fristen"])
+    def vertrag_put(body: VertragIn, doc_id: str = FPath(..., pattern="^[0-9a-f]{6,64}$"),
+                    user: User = Depends(current_user)):
+        """Store a contract's values at the document in Ordnung! – as checked by this person."""
+        werte = {k: v.strip() for k, v in body.werte.items() if v and v.strip()}
+        return _ordnung(lambda: app.state.ordnung.set_felder(user.name, doc_id, "vertrag", werte))
+
+    @app.post("/api/vertraege/dokument/{doc_id}/vorschlag", tags=["fristen"])
+    def vertrag_vorschlag(doc_id: str = FPath(..., pattern="^[0-9a-f]{6,64}$"), user: User = Depends(current_user)):
+        """Ordnung!'s AI reads the document and proposes values; nothing is stored."""
+        return _ordnung(lambda: app.state.ordnung.vorschlag(user.name, doc_id))
+
+    @app.get("/api/haushalte", tags=["fristen"])
+    def haushalte(user: User = Depends(current_user)):
+        return _ordnung(lambda: app.state.ordnung.haushalte(user.name))
+
+    @app.put("/api/haushalte", tags=["fristen"])
+    def haushalte_put(body: HaushalteIn, user: User = Depends(current_user)):
+        """Only for a person who is an administrator in Ordnung! – Ordnung! checks that itself."""
+        return _ordnung(lambda: app.state.ordnung.set_haushalte(user.name, [h.model_dump() for h in body.haushalte]))
+
+    # ------------------------------------------------------------- change fields from here
+    # A cell of a ```ordnung table, or the fields the AI proposed for a page. Ordnung! checks the
+    # person's rights for every document; Wissen! remembers the values before (the last change per
+    # person) so it can be taken back – Ordnung! itself keeps no history of fields.
+
+    def _apply_felder(user: User, felder: list[FeldIn], what: str) -> list[dict]:
+        by_doc: dict[str, list[FeldIn]] = {}
+        for f in felder:
+            by_doc.setdefault(f.dok, []).append(f)
+        done = []
+        for doc_id, items in by_doc.items():
+            changes = {f.feld.strip().casefold().replace(" ", "_"): f.wert for f in items}
+            typen = {f.feld.strip().casefold().replace(" ", "_"): f.typ for f in items}
+            try:
+                result = app.state.ordnung.set_werte(user.name, doc_id, changes, typen)
+            except OrdnungError as exc:
+                if done:          # what went through stays and can be taken back
+                    app.state.ordnung.remember(user.name, what, done)
+                raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+            for f in items:
+                name = f.feld.strip().casefold().replace(" ", "_")
+                done.append({"dok": doc_id, "titel": f.titel, "feld": name, "label": f.label or name,
+                             "typ": f.typ, "alt": result["alt"].get(name, ""), "neu": result["neu"].get(name, "")})
+        app.state.ordnung.remember(user.name, what, done)
+        return done
+
+    @app.put("/api/ordnung/feld", tags=["ordnung"])
+    def ordnung_feld(body: FeldIn, user: User = Depends(current_user)):
+        """One field of one document in Ordnung!, e.g. an amount typed into a cell of a ```ordnung table."""
+        return {"felder": _apply_felder(user, [body], "hand")}
+
+    @app.get("/api/ordnung/rueckgaengig", tags=["ordnung"])
+    def ordnung_last_change(user: User = Depends(current_user)):
+        """The person's last change to fields in Ordnung! made here – what "Rückgängig" would put back."""
+        return app.state.ordnung.last_change(user.name) or {}
+
+    @app.post("/api/ordnung/rueckgaengig", tags=["ordnung"])
+    def ordnung_undo(user: User = Depends(current_user)):
+        """Put back the values before the last change; a field changed since is left alone (and named)."""
+        return _ordnung(lambda: app.state.ordnung.undo(user.name))
+
+    # ------------------------------------------------------------- a task for the AI on a page
+
+    def _ai_doc(doc_id: str, user: User) -> dict:
+        doc = _doc_or_404(doc_id, user)
+        if not app.state.ai.load().enabled:
+            raise HTTPException(status_code=400, detail="AI is disabled")
+        if not app.state.ai.allowed_for(doc["area"]):
+            raise HTTPException(status_code=403, detail="this area is never sent to the AI")
+        return doc
+
+    @app.post("/api/documents/{doc_id}/auftrag", tags=["ai"])
+    def page_task(doc_id: str, body: AuftragIn, user: User = Depends(current_user)):
+        """The AI carries out a task in the person's words – and only proposes: nothing is stored.
+
+        For a page it may return a new page text and changed fields of the documents its ```ordnung
+        blocks show; for a PDF only an answer."""
+        doc = _ai_doc(doc_id, user)
+        config = app.state.ai.load()
+        limit = auftrag.HOSTED_CHARS if config.provider == "anthropic" else auftrag.LOCAL_CHARS
+        if doc["ext"] != "md":
+            text = app.state.index.document_text(doc["sha256"])
+            if not text.strip():
+                raise HTTPException(status_code=409, detail="the text of this document is not read yet")
+            try:
+                answer = app.state.ai.complete(auftrag.PDF_SYSTEM, f"Frage: {body.auftrag.strip()}\n\n"
+                                               f"Dokument: {doc['title']}\n\n{text[:limit]}", max_tokens=2000)
+            except AIError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            return {"antwort": auftrag.parse(answer.text)["antwort"], "text": None, "diff": "", "felder": [],
+                    "nur_fragen": True, "model": answer.model, "cost": round(answer.cost, 4)}
+        try:
+            old = docops.read_page(app.state.index.archive, doc)
+        except DocOpError as exc:
+            raise _op(exc) from exc
+        head = head_block(old)
+        page_body = old[len(head):]
+        if len(page_body) > limit:
+            raise HTTPException(status_code=413, detail="page too long for the AI")
+        tables, missing = [], []
+        if app.state.ordnung.load().public()["ready"] and user.name != "api":
+            for name in auftrag.ordnung_blocks(page_body):
+                try:
+                    tables.append(app.state.ordnung.aufstellung(user.name, name))
+                except OrdnungError:
+                    missing.append(name)
+        max_tokens = min(auftrag.MAX_TOKENS, 1500 + len(page_body) // 2)
+        try:
+            answer = app.state.ai.complete(auftrag.SYSTEM, auftrag.prompt(body.auftrag, doc["title"], page_body, tables),
+                                           max_tokens=max_tokens)
+        except AIError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        found = auftrag.parse(answer.text)
+        writable = user.can_write(doc["area"])
+        new_body = found["text"]
+        if new_body is not None:
+            lead = page_body[:len(page_body) - len(page_body.lstrip("\n"))]     # blank lines below the head stay
+            new_body = lead + new_body.strip("\n") + ("\n" if page_body.endswith("\n") else "")
+            if new_body == page_body or not writable:
+                new_body = None
+        return {"antwort": found["antwort"], "text": new_body,
+                "diff": auftrag.diff(page_body, new_body) if new_body is not None else "",
+                "version": _sha(old), "felder": auftrag.proposal_felder(found["felder"], tables),
+                "ohne": missing, "nur_fragen": False, "model": answer.model, "cost": round(answer.cost, 4)}
+
+    @app.post("/api/documents/{doc_id}/auftrag/anwenden", tags=["ai"])
+    def page_task_apply(doc_id: str, body: AuftragApply, user: User = Depends(current_user)):
+        """Store what the person confirmed: the page text (the text before goes to the versions) and the
+        fields in Ordnung! (the values before can be put back with "Rückgängig")."""
+        result: dict = {"saved": False, "felder": []}
+        if body.text is not None:
+            doc = _writable_doc(doc_id, user, page=True)
+            _free(doc, user)
+            try:
+                old = docops.read_page(app.state.index.archive, doc)
+            except DocOpError as exc:
+                raise _op(exc) from exc
+            if body.base_version and body.base_version.lower() != _sha(old):
+                raise HTTPException(status_code=409, detail="page changed meanwhile")
+            result.update(_save(doc, user, head_block(old) + body.text.replace("\r\n", "\n"), old))
+        else:
+            _doc_or_404(doc_id, user)
+        if body.felder:
+            result["felder"] = _apply_felder(user, body.felder, "ki")
+        return result
 
     @app.post("/api/documents/{doc_id}/maintenance", tags=["vikunja"])
     def maintenance_suggest(doc_id: str, user: User = Depends(current_user)):
@@ -937,7 +1230,16 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
                 "ocr": app.state.system.load().ocr and tesseract_available(),
                 "ask": app.state.ai.load().enabled,
                 "inbox": _inbox_count(user),
-                "vikunja": app.state.vikunja.load().public()["ready"]}
+                "vikunja": app.state.vikunja.load().public()["ready"],
+                "ordnung": app.state.ordnung.load().public()["ready"],
+                "ai_areas": _ai_areas(user)}
+
+    def _ai_areas(user: User) -> list[str]:
+        """The areas of this person whose documents may go to the AI (empty while the AI is off)."""
+        config = app.state.ai.load()
+        if not config.enabled:
+            return []
+        return [a for a in allowed_areas(user) if a not in config.excluded_areas]
 
     def _inbox_count(user: User) -> int | None:
         """Waiting files for anyone who may file somewhere; None for read-only accounts."""
@@ -1903,6 +2205,27 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
             if refused:
                 return JSONResponse({"detail": "cross-site request refused"}, status_code=403)
         return await call_next(request)
+
+    @app.middleware("http")
+    async def report_changes(request: Request, call_next):
+        """Every successful write tells the open pages what to reload (see changes.py)."""
+        response = await call_next(request)
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and response.status_code < 400:
+            topics = topics_for(request.url.path)
+            if topics:
+                app.state.changes.notify(*topics, origin=request.headers.get("x-client-id", ""))
+        return response
+
+    @app.get("/api/events", tags=["system"])
+    async def events(request: Request, user: User = Depends(current_user)):
+        """Server-Sent Events: `change` with the topics (docs, inbox, settings) after every write,
+        also from other pages, the API, MCP and scans; `resync` when the page should reload all.
+        Only topics, never documents: each page reloads with its own rights."""
+        return StreamingResponse(
+            app.state.changes.stream(request.headers.get("last-event-id"), request.is_disconnected),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"},
+        )
 
     @app.middleware("http")
     async def no_stale_ui(request: Request, call_next):
