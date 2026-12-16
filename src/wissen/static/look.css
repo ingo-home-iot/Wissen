@@ -1,0 +1,99 @@
+/* The family look shared with Dran!: dark bar, rounded type, a coloured head on the start page,
+   pills and soft cards. Settings, sign-in and dialogs keep the Fiori look of the sister apps.
+   The app's own colour is --lk-acc (Wissen!: lagoon). */
+
+:root { --lk-acc: #3ddbb5; --lk-acc-ink: #0b3d33; --lk-acc-soft: #dcf6ee;
+  --lk-ink: #1d1b2f; --lk-bg: #fbfaff; --lk-card: #fff; --lk-soft: #f1eff7; --lk-text: #1d1b2f; --lk-muted: #6b6880;
+  --lk-line: #e6e3ee; --lk-shadow: 0 1px 0 #e9e6f1, 0 2px 10px -4px rgba(29, 27, 47, .12);
+  --lk-round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif; }
+:root[data-theme=dark] { --lk-acc-soft: #173b34; --lk-bg: #17151f; --lk-card: #221f2e; --lk-soft: #2a2638; --lk-text: #f3f1fa;
+  --lk-muted: #b4b0c8; --lk-line: #34304a; --lk-shadow: 0 1px 0 #2c2839, 0 4px 14px -6px rgba(0, 0, 0, .5); }
+
+/* ---------------------------------------------------------------- the bar on top */
+#view-app > .fd-shellbar { background: var(--lk-ink); box-shadow: none; border: 0; min-height: 3.25rem; }
+#view-app > .fd-shellbar .fd-shellbar__title { color: #fff; font-family: var(--lk-round); font-weight: 800; font-size: 1.15rem; }
+#view-app > .fd-shellbar .shell-logo { border-radius: .55rem; }
+#view-app > .fd-shellbar .fd-shellbar__button { color: #e9e6f5; border-radius: 99px; font-weight: 600; background: none; border: 0; }
+#view-app > .fd-shellbar .fd-shellbar__button:hover { background: #ffffff1f; color: #fff; }
+#view-app > .fd-shellbar .fd-shellbar__button.is-active { background: var(--lk-acc); color: var(--lk-acc-ink); }
+#view-app > .fd-shellbar .shell-search .fd-input { background: #ffffff14; border: 1px solid #ffffff26; color: #fff; border-radius: 99px;
+  padding-left: 1rem; box-shadow: none; }
+#view-app > .fd-shellbar .shell-search .fd-input::placeholder { color: #b9b5cf; }
+#view-app > .fd-shellbar .shell-search .fd-input:focus { border-color: var(--lk-acc); outline: 0; }
+
+/* ---------------------------------------------------------------- archive: filters, tree, list */
+#view-app .toolbar { background: var(--lk-card); box-shadow: inset 0 -1px var(--lk-line); }
+#view-app .chip { border: 0; background: var(--lk-soft); color: var(--lk-text); font-weight: 600; padding: .25rem .8rem; }
+#view-app .chip[aria-pressed="true"] { background: var(--lk-acc-soft); box-shadow: inset 0 0 0 1.5px var(--lk-acc); }
+#view-app .chip[aria-pressed="false"] { opacity: .55; }
+
+#view-app .tree-panel { background: var(--lk-card); padding: .5rem .4rem; }
+#view-app .tree-row { border-radius: 99px; margin: 1px 0; }
+#view-app .tree-row:hover { background: var(--lk-soft); }
+#view-app .tree-row.is-selected { background: var(--lk-acc-soft); box-shadow: none; font-weight: 700; }
+#view-app .tree-row.is-drop { outline-color: var(--lk-acc); }
+
+#view-app .layout, #view-app .list-panel { background: var(--lk-bg); }
+#view-app .list-head h2 { font-family: var(--lk-round); font-weight: 900; font-size: 1.35rem; color: var(--lk-text); }
+#view-app .doc-table { background: var(--lk-card); border-radius: 1rem; box-shadow: var(--lk-shadow); overflow: hidden; border-collapse: separate; }
+#view-app .doc-table .fd-table__header .fd-table__cell { background: var(--lk-card); }
+#view-app .doc-table tbody .fd-table__row:hover { background: var(--lk-soft); }
+#view-app .doc-table .fd-table__row.is-selected { background: var(--lk-acc-soft); }
+#view-app .list-panel .fd-button, #view-app .preview .fd-button, #view-app .startpage .fd-button,
+#view-app .pagepage .page-bar .fd-button { border-radius: 99px; }
+
+/* ---------------------------------------------------------------- start page */
+.startpage { background: var(--lk-bg); }
+.lk-hero { background: var(--lk-acc); color: var(--lk-acc-ink); padding: clamp(1.25rem, 3vw, 2.25rem) 0 1.5rem;
+  border-radius: 0 0 2rem 2rem; }
+.lk-hero__in { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; box-sizing: border-box; }
+@media (max-width: 600px) { .lk-hero__in { padding: 0 .75rem; } }
+.lk-hero__date { font-weight: 700; font-size: 1rem; opacity: .75; }
+.lk-hero__title { margin: .1rem 0 0; font-family: var(--lk-round); font-weight: 900; font-size: clamp(2.3rem, 5.5vw, 3.6rem); line-height: 1.02;
+  letter-spacing: -.02em; color: inherit; }
+.lk-hero__claim { margin: .45rem 0 0; font-family: var(--lk-round); font-weight: 800; font-size: 1.2rem; }
+.lk-ask { display: flex; align-items: center; gap: .5rem; margin: 1.2rem 0 0; padding: .4rem .4rem .4rem 1.25rem; max-width: 52rem;
+  background: #fff; border-radius: 99px; box-shadow: 0 8px 24px -12px rgba(29, 27, 47, .45); }
+.lk-ask:focus-within { box-shadow: 0 0 0 3px var(--lk-ink), 0 8px 24px -12px rgba(29, 27, 47, .45); }
+.lk-ask__in { flex: 1; min-width: 6rem; height: 2.75rem; border: 0; outline: 0; background: none; font: 500 1.08rem system-ui, sans-serif; color: #1d1b2f; }
+.lk-ask__in::placeholder { color: #8a879c; }
+.lk-ask__in::-webkit-search-cancel-button { display: none; }
+.lk-ask__btn { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--lk-ink); color: var(--lk-acc);
+  font: 900 1.35rem/1 var(--lk-round); cursor: pointer; }
+.lk-ask__btn:hover { background: #3a3656; }
+.lk-stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.lk-stats:empty { display: none; }
+.lk-stat { background: var(--lk-ink); color: #fff; border-radius: 99px; padding: .4rem .95rem; font-size: .92rem; font-weight: 600; text-decoration: none; }
+.lk-stat b { color: var(--lk-acc); font-family: var(--lk-round); font-weight: 900; font-size: 1.05rem; margin-right: .2rem; }
+a.lk-stat:hover { background: #3a3656; }
+
+.startpage .start-inner { padding-top: 1.75rem; }
+.startpage .start-head h2 { font-family: var(--lk-round); font-weight: 800; font-size: 1.15rem; color: var(--lk-text); }
+.startpage .start-all { font-size: .85rem; font-weight: 600; color: var(--lk-muted); padding: .15rem .65rem; border-radius: 99px; background: var(--lk-soft); }
+.startpage .start-all:hover { background: var(--lk-acc); color: var(--lk-acc-ink); text-decoration: none; }
+.startpage .start-hint, .startpage .start-card__sub, .startpage .start-card__when { color: var(--lk-muted); }
+.startpage .start-card { background: var(--lk-card); border: 0; border-radius: 1.1rem; box-shadow: var(--lk-shadow); overflow: hidden; color: var(--lk-text); }
+.startpage .start-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .35rem; background: var(--stripe, var(--lk-acc)); }
+.startpage .start-card:hover { border: 0; box-shadow: 0 0 0 2px var(--lk-acc), var(--lk-shadow); }
+.startpage .start-card__link { padding-left: 1.2rem; }
+.startpage .start-card__title { font-family: var(--lk-round); font-weight: 800; }
+
+.lk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .75rem; }
+.lk-tile { display: flex; flex-direction: column; justify-content: space-between; gap: .6rem; min-height: 6rem; padding: .9rem 1rem;
+  border-radius: 1.1rem; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--lk-text);
+  background: color-mix(in srgb, var(--tile) 26%, var(--lk-card)); transition: transform .12s; }
+.lk-tile:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--tile) 38%, var(--lk-card)); }
+.lk-tile:focus-visible { outline: 3px solid var(--lk-ink); outline-offset: 2px; }
+.lk-tile__dot { width: 2rem; height: 2rem; border-radius: 50%; background: var(--tile); display: grid; place-items: center;
+  color: #fff; font: 900 .9rem var(--lk-round); }
+.lk-tile b { display: block; font-family: var(--lk-round); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+.lk-tile small { color: var(--lk-muted); font-weight: 600; }
+
+/* ---------------------------------------------------------------- reading a page */
+#view-app .pagepage { background: var(--lk-bg); }
+#view-app .md h1 { font-family: var(--lk-round); font-weight: 900; letter-spacing: -.01em; }
+#view-app .md h2, #view-app .md h3, #view-app .preview__title { font-family: var(--lk-round); font-weight: 800; }
+#view-app .preview { background: var(--lk-card); }
+#view-app :is(.pagepage, .list-panel, .startpage, .preview) .fd-button--emphasized { background: var(--lk-ink); color: var(--lk-acc); border-color: var(--lk-ink); }
+#view-app :is(.pagepage, .list-panel, .startpage, .preview) .fd-button--emphasized:hover { background: #3a3656; }
+:root[data-theme=dark] #view-app :is(.pagepage, .list-panel, .startpage, .preview) .fd-button--emphasized { background: var(--lk-acc); color: var(--lk-acc-ink); border-color: var(--lk-acc); }

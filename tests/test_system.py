@@ -56,7 +56,7 @@ def test_first_setup_page(settings: Settings):
     fresh = dataclasses.replace(settings, admin_password="")      # no account from the environment
     app = create_app(fresh, background=False)
     outside = TestClient(app, client=OUTSIDE)
-    assert outside.get("/api/setup").json() == {"needed": True, "home": False}
+    assert outside.get("/api/setup").json() == {"needed": True, "home": False, "provider": None}
     assert outside.post("/api/setup", json={"username": "anna", "password": "lang-genug-2026"}).status_code == 403
     home = TestClient(app, client=HOME)
     assert home.post("/api/setup", json={"username": "anna", "password": "kurz"}).status_code == 400

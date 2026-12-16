@@ -7,6 +7,8 @@ import secrets
 from dataclasses import dataclass
 from pathlib import Path
 
+from .oidc import OidcSettings
+
 
 def _flag(name: str, default: bool = False) -> bool:
     value = os.environ.get(name)
@@ -32,6 +34,7 @@ class Settings:
     internal_networks: str = ""   # comma-separated CIDR ranges that count as "at home"; empty = private ranges
     trusted_proxies: str = ""     # who may tell the client address (X-Forwarded-For); empty = private ranges
     max_upload_mb: int = 100       # largest request body in MB (WISSEN_MAX_UPLOAD_MB)
+    oidc: OidcSettings = OidcSettings()   # sign-in through Pocket ID & Co. (WISSEN_OIDC_*), taken over once
 
     @property
     def db_path(self) -> Path:
@@ -76,4 +79,11 @@ def load_settings() -> Settings:
         trusted_proxies=os.environ.get("WISSEN_TRUSTED_PROXIES", ""),
         max_upload_mb=int(os.environ.get("WISSEN_MAX_UPLOAD_MB", "100")),
         text_workers=int(os.environ.get("WISSEN_TEXT_WORKERS", str(max(1, min(4, (os.cpu_count() or 2) // 3))))),
+        oidc=OidcSettings(
+            issuer=os.environ.get("WISSEN_OIDC_ISSUER", "").strip(),
+            client_id=os.environ.get("WISSEN_OIDC_CLIENT_ID", "").strip(),
+            client_secret=os.environ.get("WISSEN_OIDC_CLIENT_SECRET", "").strip(),
+            name=os.environ.get("WISSEN_OIDC_NAME", "").strip() or "Pocket ID",
+            auto_create=os.environ.get("WISSEN_OIDC_AUTO_CREATE", "true").strip().lower() not in ("0", "false", "no", "off"),
+        ),
     )

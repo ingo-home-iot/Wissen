@@ -12,7 +12,7 @@ from wissen.app import create_app
 from wissen.config import Settings
 
 API = {"Authorization": "Bearer tok"}
-TABLE = {"mappe": "Führerschein Hanna", "area": "gemeinsam", "writable": True,
+TABLE = {"mappe": "Führerschein Lena", "area": "gemeinsam", "writable": True,
          "spalten": [{"name": "betrag", "label": "Betrag", "typ": "betrag"}],
          "zeilen": [{"id": "abc123", "title": "Abrechnung", "date": "2026-03-02", "tags": ["Bezahlt"],
                      "werte": {"betrag": "500.00"}}],
@@ -28,7 +28,7 @@ class FakeOrdnung:
         self.sent.append((req.full_url, dict(req.header_items())))
         if self.status != 200:
             raise urllib.error.HTTPError(req.full_url, self.status, "x", {}, None)
-        body = TABLE if "/aufstellung" in req.full_url else [{"name": "Führerschein Hanna", "area": "gemeinsam", "count": 1}]
+        body = TABLE if "/aufstellung" in req.full_url else [{"name": "Führerschein Lena", "area": "gemeinsam", "count": 1}]
         return io.BytesIO(json.dumps(body).encode())
 
 
@@ -52,18 +52,18 @@ def test_key_stays_on_the_server_and_the_person_goes_along(client: TestClient, s
     assert client.get("/api/ordnung/aufstellung?name=X", headers=API).status_code == 403
     assert client.app.state.fake.sent == []
     # a person signed in here asks with her own name
-    client.app.state.users.create("hanna", "hanna-pass-2026", areas={"gemeinsam": "read"})
-    login = client.post("/api/login", json={"username": "hanna", "password": "hanna-pass-2026"})
+    client.app.state.users.create("lena", "lena-pass-2026", areas={"gemeinsam": "read"})
+    login = client.post("/api/login", json={"username": "lena", "password": "lena-pass-2026"})
     assert login.status_code == 200, login.text
-    r = client.get("/api/ordnung/aufstellung", params={"name": "Führerschein Hanna"})
+    r = client.get("/api/ordnung/aufstellung", params={"name": "Führerschein Lena"})
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["zeilen"][0]["werte"]["betrag"] == "500.00" and body["link"] == "https://ordnung.example"
     assert body["writable"] is True      # the Mappe's area; Ordnung! checks each document again on writing
     url, headers = client.app.state.fake.sent[-1]
-    assert url == "https://ordnung.example/api/mappen/aufstellung?name=F%C3%BChrerschein+Hanna"
-    assert headers["Authorization"] == "Bearer ord_geheim" and headers["X-ordnung-user"] == "hanna"
-    assert [m["name"] for m in client.get("/api/ordnung/mappen").json()] == ["Führerschein Hanna"]
+    assert url == "https://ordnung.example/api/mappen/aufstellung?name=F%C3%BChrerschein+Lena"
+    assert headers["Authorization"] == "Bearer ord_geheim" and headers["X-ordnung-user"] == "lena"
+    assert [m["name"] for m in client.get("/api/ordnung/mappen").json()] == ["Führerschein Lena"]
     # what Ordnung! refuses is passed on, the key never
     client.app.state.fake.status = 404
     r = client.get("/api/ordnung/aufstellung", params={"name": "Fremd"})
@@ -96,7 +96,7 @@ class FakeFristen:
         self.sent.append((req.get_method(), req.full_url, req.get_header("X-ordnung-user"), body))
         url = req.full_url
         if "/api/fristen" in url:
-            out = {"heute": "2026-12-13", "tage": 31, "gruppen": [{"id": "oh", "name": "Oliver & Hanna", "areas": ["oliver"],
+            out = {"heute": "2026-12-13", "tage": 31, "gruppen": [{"id": "oh", "name": "Max & Lena", "areas": ["oliver"],
                                                                 "fristen": self.fristen}], "bereiche": {"oliver": "Oliver"}}
         elif "/felder/vorlagen" in url:
             out = {"vorlagen": [{"id": "vertrag", "felder": [{"name": "anbieter", "typ": "text"}]}]}
@@ -113,8 +113,8 @@ def _signed_in(settings, monkeypatch, fake):
     app = create_app(settings, background=False)
     c = TestClient(app)
     c.put("/api/ordnung", headers=API, json={"url": "https://ordnung.example", "token": "ord_geheim"})
-    app.state.users.create("hanna", "hanna-pass-2026", areas={"gemeinsam": "read"})
-    assert c.post("/api/login", json={"username": "hanna", "password": "hanna-pass-2026"}).status_code == 200
+    app.state.users.create("lena", "lena-pass-2026", areas={"gemeinsam": "read"})
+    assert c.post("/api/login", json={"username": "lena", "password": "lena-pass-2026"}).status_code == 200
     return c
 
 
@@ -123,7 +123,7 @@ def test_rubric_fristen_asks_ordnung_as_the_person(settings: Settings, monkeypat
     c = _signed_in(settings, monkeypatch, fake)
     r = c.get("/api/fristen", params={"tage": 1100})
     assert r.status_code == 200 and r.json()["link"] == "https://ordnung.example"
-    assert fake.sent[-1][:3] == ("GET", "https://ordnung.example/api/fristen?tage=1100", "hanna")
+    assert fake.sent[-1][:3] == ("GET", "https://ordnung.example/api/fristen?tage=1100", "lena")
     for nur in ("versicherungen", "kommunikation", "energie"):
         assert c.get("/api/vertraege", params={"nur": nur}).status_code == 200
         assert fake.sent[-1][1] == f"https://ordnung.example/api/vertraege?nur={nur}"

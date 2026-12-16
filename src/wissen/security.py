@@ -335,11 +335,21 @@ class SecurityConfig:
     language: str = "de"                 # of the notifications; set from whoever saves
     api_token: str = ""                  # for scripts: "Authorization: Bearer …", acts as administrator
     internal_networks: str = ""          # comma-separated CIDR ranges that count as home; empty: the default
+    # sign-in through an OpenID Connect provider (Pocket ID …); user name and password always stay
+    oidc_enabled: bool = False
+    oidc_issuer: str = ""                # e.g. https://id.example.org
+    oidc_client_id: str = ""
+    oidc_client_secret: str = ""
+    oidc_name: str = "Pocket ID"         # text on the button
+    oidc_auto_create: bool = True        # unknown people get a plain account (never administrator)
+
+
 
     def public(self) -> dict:
         data = asdict(self)
         data["has_ntfy_token"] = bool(data.pop("ntfy_token"))
         data["has_api_token"] = bool(data.pop("api_token"))
+        data["has_oidc_secret"] = bool(data.pop("oidc_client_secret"))
         return data
 
 
@@ -362,8 +372,11 @@ class SecurityStore:
         with self._lock:
             config = self.load()
             target = config.ntfy_url
+            provider = (config.oidc_issuer, config.oidc_client_id)
             if changes.pop("clear_ntfy_token", False):
                 config.ntfy_token = ""
+            if changes.pop("clear_oidc_secret", False):
+                config.oidc_client_secret = ""
             for key, value in changes.items():
                 if value is None or key == "api_token" or key not in SecurityConfig.__dataclass_fields__:
                     continue
@@ -373,13 +386,21 @@ class SecurityStore:
                         raise ValueError("ntfy address must start with http:// or https://")
                 if key == "internal_networks":
                     value = normalise_networks(value)
-                if key == "ntfy_token":
+                if key in ("ntfy_token", "oidc_client_secret"):
                     value = value.strip()
                     if not value:
                         continue
+                if key in ("oidc_issuer", "oidc_client_id", "oidc_name"):
+                    value = value.strip().rstrip("/") if key == "oidc_issuer" else value.strip()
+                if key == "oidc_issuer" and value and not value.startswith(("https://", "http://")):
+                    raise ValueError("provider address must start with https://")
                 setattr(config, key, value)
             if config.ntfy_url != target and not (changes.get("ntfy_token") or "").strip():
                 config.ntfy_token = ""      # the token belongs to the address it was given for
+            if (config.oidc_issuer, config.oidc_client_id) != provider and not (changes.get("oidc_client_secret") or "").strip():
+                config.oidc_client_secret = ""   # the secret belongs to the client it was made for
+            if config.oidc_enabled and not (config.oidc_issuer and config.oidc_client_id and config.oidc_client_secret):
+                raise ValueError("provider address, client ID and secret are needed first")
             _write_json(self.path, asdict(config))
             return config
 
@@ -388,6 +409,27 @@ class SecurityStore:
             config = self.load()
             config.api_token = token
             _write_json(self.path, asdict(config))
+
+    def import_oidc(self, env) -> bool:
+        """Take over WISSEN_OIDC_* once; after that the settings page owns the provider."""
+        with self._lock:
+            raw = {}
+            if self.path.exists():
+                try:
+                    raw = json.loads(self.path.read_text(encoding="utf-8"))
+                except (ValueError, OSError):
+                    return False
+            if not env.enabled or raw.get("oidc_issuer"):
+                return False
+            config = self.load()
+            config.oidc_enabled = True
+            config.oidc_issuer = env.issuer.rstrip("/")
+            config.oidc_client_id = env.client_id
+            config.oidc_client_secret = env.client_secret
+            config.oidc_name = env.name or "Pocket ID"
+            config.oidc_auto_create = env.auto_create
+            _write_json(self.path, asdict(config))
+            return True
 
     def import_api_token(self, token: str) -> bool:
         """Take over WISSEN_API_TOKEN once; after that the settings page owns the key (also a deleted one)."""

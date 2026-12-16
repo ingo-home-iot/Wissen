@@ -36,6 +36,7 @@ class Account:
     totp_pending: str = ""        # being set up, not active until a code was confirmed
     totp_last_step: int = 0       # last accepted time step, so a code works only once
     recovery: list[str] = field(default_factory=list)   # SHA-256 of the unused recovery codes
+    oidc_sub: str = ""           # fixed id at the sign-in provider (Pocket ID), empty = not linked
 
     @property
     def has_totp(self) -> bool:
@@ -43,8 +44,10 @@ class Account:
 
     def public(self) -> dict:
         data = asdict(self)
-        for secret in ("password", "totp_secret", "totp_pending", "totp_last_step", "recovery"):
+        for secret in ("password", "totp_secret", "totp_pending", "totp_last_step", "recovery", "oidc_sub"):
             data.pop(secret)
+        data["oidc"] = bool(self.oidc_sub)
+        data["has_password"] = bool(self.password)
         data["totp"] = self.has_totp
         data["recovery_left"] = len(self.recovery) if self.has_totp else 0
         return data
@@ -165,6 +168,42 @@ class UserStore:
                 account.areas = _clean_areas(areas)
             self._save(users)
             return account
+
+    # ------------------------------------------------- sign-in provider
+
+    def by_sub(self, sub: str) -> Account | None:
+        if not sub:
+            return None
+        with self._lock:
+            return next((u for u in self._load().values() if u.oidc_sub == sub), None)
+
+    def from_provider(self, sub: str, username: str, display_name: str, create: bool) -> tuple[Account | None, str]:
+        """The account for someone the provider vouches for: by the fixed id, else the same user name
+        (linked from now on), else a new plain account. Returns (account, how): linked/created/known/none."""
+        name = username.strip().lower()
+        with self._lock:
+            users = self._load()
+            for account in users.values():
+                if account.oidc_sub == sub:
+                    return account, "known"
+            account = users.get(name)
+            if account:
+                if account.oidc_sub:            # that name belongs to someone else at the provider
+                    return None, "none"
+                account.oidc_sub = sub
+                self._save(users)
+                return account, "linked"
+            if not create or not NAME_RE.match(name) or name in RESERVED:
+                return None, "none"
+            account = Account(name=name, display_name=display_name.strip() or name, oidc_sub=sub)
+            users[name] = account
+            self._save(users)
+            return account, "created"
+
+    def unlink(self, name: str) -> None:
+        def drop(account: Account) -> None:
+            account.oidc_sub = ""
+        self._change(name, drop)
 
     # ------------------------------------------------------ second factor
 

@@ -16,7 +16,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Path as FPath, Query, Request, Response
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
@@ -33,6 +33,7 @@ from .docops import DocOpError
 from .index import Index, on_disk, sha256_file
 from .pages import head_block, new_id, read_head, set_head
 from .prefs import PrefsStore
+from .oidc import Oidc, OidcError, OidcSettings
 from .security import (
     BodyLimit, DEFAULT_INTERNAL, LoginGuard, Networks, Notifier, SecurityStore, SessionStore, describe_agent,
                        normalise_networks, push_text, otpauth_uri, qr_data_uri)
@@ -125,6 +126,13 @@ class SecurityChange(BaseModel):
     notify_external_login: bool | None = None
     notify_lockout: bool | None = None
     notify_2fa_changes: bool | None = None
+    oidc_enabled: bool | None = None
+    oidc_issuer: str | None = Field(None, max_length=500)
+    oidc_client_id: str | None = Field(None, max_length=200)
+    oidc_client_secret: str | None = Field(None, max_length=500)
+    clear_oidc_secret: bool = False
+    oidc_name: str | None = Field(None, max_length=60)
+    oidc_auto_create: bool | None = None
 
 
 class TreePrefs(BaseModel):
@@ -443,6 +451,17 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
         app.state.apikeys.take_over(old, "Bisheriger Schlüssel")
         app.state.security.set_api_token("")
     app.state.guard = LoginGuard()
+    if app.state.security.import_oidc(settings.oidc):
+        log.info("sign-in provider taken over from WISSEN_OIDC_*; manage it under Settings → Security from now on")
+
+    def _provider() -> OidcSettings:
+        c = app.state.security.load()
+        if not c.oidc_enabled:
+            return OidcSettings()
+        return OidcSettings(issuer=c.oidc_issuer, client_id=c.oidc_client_id, client_secret=c.oidc_client_secret,
+                            name=c.oidc_name or "Pocket ID", auto_create=c.oidc_auto_create)
+
+    app.state.oidc = Oidc(_provider)
     app.state.system = SystemStore(settings.data / "system.json", SystemConfig(
         ocr=settings.ocr, ocr_lang=settings.ocr_lang, ocr_max_pages=settings.ocr_max_pages,
         rescan_minutes=settings.rescan_minutes, text_workers=settings.text_workers))
@@ -573,8 +592,67 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
 
     @app.get("/api/setup", tags=["auth"])
     def setup_state(request: Request):
-        """Is this a fresh installation without any account? Then the first administrator is created here."""
-        return {"needed": not app.state.users.all(), "home": not is_external(request)}
+        """Is this a fresh installation without any account? Then the first administrator is created here.
+        `provider` names the sign-in provider (Pocket ID …) if one is set up, else it is null."""
+        oidc: Oidc = app.state.oidc
+        return {"needed": not app.state.users.all(), "home": not is_external(request),
+                "provider": oidc.settings.name if oidc.enabled else None}
+
+    def _callback_url(request: Request) -> str:
+        scheme = "https" if is_https(request) else request.url.scheme
+        host = request.headers.get("host", request.url.netloc)
+        return f"{scheme}://{host}/api/oidc/callback"
+
+    def _back(reason: str = "") -> RedirectResponse:
+        return RedirectResponse("/" + (f"?oidc={reason}" if reason else ""), status_code=303)
+
+    @app.get("/api/oidc/login", tags=["auth"], include_in_schema=False)
+    def oidc_login(request: Request):
+        """Off to the sign-in provider. If it does not answer, back to the own sign-in with a reason."""
+        oidc: Oidc = app.state.oidc
+        if not oidc.enabled:
+            raise HTTPException(status_code=404, detail="no sign-in provider")
+        try:
+            return RedirectResponse(oidc.begin(_callback_url(request)), status_code=303)
+        except OidcError as exc:
+            log.warning("sign-in provider: %s", exc)
+            return _back("unreachable")
+
+    @app.get("/api/oidc/callback", tags=["auth"], include_in_schema=False)
+    def oidc_callback(request: Request, code: str = "", state: str = "", error: str = ""):
+        oidc: Oidc = app.state.oidc
+        if not oidc.enabled:
+            raise HTTPException(status_code=404, detail="no sign-in provider")
+        if error or not code or not state:
+            return _back("denied" if error == "access_denied" else "failed")
+        try:
+            claims = oidc.finish(state[:200], code[:2000])
+        except OidcError as exc:
+            log.warning("sign-in provider: %s", exc)
+            return _back({"provider unreachable": "unreachable", "expired": "expired"}.get(str(exc), "failed"))
+        username = str(claims.get("preferred_username") or "")
+        display = str(claims.get("name") or claims.get("given_name") or username)
+        account, how = app.state.users.from_provider(str(claims["sub"]), username, display,
+                                                     create=oidc.settings.auto_create)
+        if not account:
+            log.info("sign-in provider: no account for %r", username)
+            return _back("noaccount")
+        if how != "known":
+            log.info("sign-in provider: account %r %s", account.name, how)
+        external = is_external(request)
+        ip = client_ip(request)
+        agent = request.headers.get("user-agent", "")
+        # the provider asked for the passkey: that counts as the second factor
+        token = app.state.sessions.create(account.name, ip=ip, agent=agent, external=external, mfa=True)
+        response = _back()
+        response.set_cookie(
+            cookie_name(request), token, max_age=SessionStore.max_age(external),
+            httponly=True, samesite="lax", secure=is_https(request), path="/",
+        )
+        if external:
+            app.state.notify.send("notify_external_login", "external.title", "external.body",
+                                  user=account.name, ip=ip, agent=describe_agent(agent))
+        return response
 
     @app.post("/api/setup", tags=["auth"], status_code=201)
     def setup(body: SetupIn, request: Request, response: Response):
@@ -1146,7 +1224,8 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
         return {**app.state.security.load().public(), "api_keys": len(app.state.apikeys.all()),
                 "without_2fa": [a.name for a in accounts if not a.has_totp],
                 "networks_default": settings.internal_networks or ", ".join(DEFAULT_INTERNAL),
-                "client_ip": client_ip(request)}
+                "client_ip": client_ip(request), "oidc_callback": _callback_url(request),
+                "oidc_linked": [a.name for a in accounts if a.oidc_sub]}
 
     @app.put("/api/security", tags=["security"])
     def put_security(body: SecurityChange, request: Request, user: User = Depends(require_admin)):
@@ -1172,7 +1251,21 @@ def create_app(settings: Settings | None = None, background: bool = True) -> Fas
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         app.state.networks = Networks(config.internal_networks or settings.internal_networks)
+        app.state.oidc.forget()
         return get_security(request, user)
+
+    @app.post("/api/security/oidc/test", tags=["security"])
+    def test_oidc(user: User = Depends(require_admin)):
+        """Ask the provider for its description with the saved address – does it answer, is it the right one?"""
+        c = app.state.security.load()
+        if not c.oidc_issuer:
+            raise HTTPException(status_code=400, detail="no provider address")
+        probe = Oidc(OidcSettings(issuer=c.oidc_issuer, client_id="-", client_secret="-"))
+        try:
+            meta = probe.metadata()
+        except OidcError as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+        return {"ok": True, "issuer": meta["issuer"]}
 
     def _key_error(exc: KeyError_):
         return HTTPException(status_code=404 if "unknown" in str(exc) else 409 if "exists" in str(exc) else 400,

@@ -17,18 +17,18 @@ title: Führerschein
 id: fs0000aaaa
 ---
 
-# Führerschein Hanna
+# Führerschein Lena
 
 Hier stehen die Kostn.
 
 ```ordnung
-mappe: Führerschein Hanna
+mappe: Führerschein Lena
 ```
 """
 
 
 class FakeOrdnung:
-    """Ordnung! with two documents in the Mappe "Führerschein Hanna"; PUT replaces a record as Ordnung! does."""
+    """Ordnung! with two documents in the Mappe "Führerschein Lena"; PUT replaces a record as Ordnung! does."""
 
     def __init__(self):
         self.felder = {
@@ -44,7 +44,7 @@ class FakeOrdnung:
         method, url = req.get_method(), req.full_url
         self.sent.append((method, url, req.get_header("X-ordnung-user"), body))
         if "/mappen/aufstellung" in url:
-            out = {"mappe": "Führerschein Hanna", "area": "gemeinsam", "writable": True,
+            out = {"mappe": "Führerschein Lena", "area": "gemeinsam", "writable": True,
                    "spalten": [{"name": "leistung", "label": "Leistung", "typ": "text"},
                                {"name": "betrag", "label": "Betrag", "typ": "betrag"}],
                    "zeilen": [{"id": k, "title": f"Rechnung {k}", "date": "2026-03-02", "tags": [],
@@ -145,7 +145,7 @@ def test_ai_task_proposes_and_stores_only_after_confirming(client: TestClient):
     fake = client.app.state.fake
     page = _page(client)
     client.app.state.answer = ('<antwort>Tippfehler korrigiert und den Betrag gesetzt.</antwort>\n'
-                               '<text>\n# Führerschein Hanna\n\nHier stehen die Kosten.\n\n```ordnung\nmappe: Führerschein Hanna\n```\n</text>\n'
+                               '<text>\n# Führerschein Lena\n\nHier stehen die Kosten.\n\n```ordnung\nmappe: Führerschein Lena\n```\n</text>\n'
                                '<felder>[{"dok": "aaa111", "feld": "betrag", "wert": "120.00"},'
                                ' {"dok": "fremd99", "feld": "betrag", "wert": "1"}]</felder>')
     r = client.post(f"/api/documents/{page['id']}/auftrag", json={"auftrag": "Rechtschreibung und Betrag März auf 120 €"})

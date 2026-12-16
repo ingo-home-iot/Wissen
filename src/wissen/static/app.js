@@ -254,6 +254,19 @@ const I18N = {
     "start.nopins": "Noch nichts angepinnt. Über den Stern an einem Dokument oder das Menü ⋯ in der Liste heftest du es hier an.",
     "start.norecent": "Noch keine Dokumente.",
     "start.changed": "geändert {d}",
+    "sh.claim": "Was möchtest du wissen?",
+    "sh.ph.search": "Suchen …",
+    "sh.ph.ask": "Suchen oder eine Frage stellen …",
+    "sh.go": "Los",
+    "sh.morning": "Guten Morgen, {name}.",
+    "sh.day": "Hallo, {name}.",
+    "sh.evening": "Guten Abend, {name}.",
+    "sh.hello": "Hallo.",
+    "sh.docs": "Dokumente",
+    "sh.inbox": "im Eingang",
+    "sh.pins": "angepinnt",
+    "start.areas": "Bereiche",
+    "start.area.n": "{n} Dokumente",
     "ed.edit": "Bearbeiten",
     "ed.save": "Speichern",
     "ed.done": "Fertig",
@@ -755,6 +768,39 @@ const I18N = {
     "sec.url": "Topic-Adresse",
     "sec.token": "Zugangs-Token",
     "sec.token.set": "gespeichert – leer lassen = unverändert",
+    "login.or": "oder",
+    "login.oidc": "Mit {name} anmelden",
+    "login.oidc.unreachable": "{name} antwortet gerade nicht. Melde dich bitte hier mit Benutzer und Passwort an.",
+    "login.oidc.noaccount": "Für dich gibt es hier noch kein Konto. Bitte wende dich an den Admin.",
+    "login.oidc.denied": "Die Anmeldung bei {name} wurde abgebrochen.",
+    "login.oidc.expired": "Die Anmeldung hat zu lange gedauert. Bitte noch einmal versuchen.",
+    "login.oidc.failed": "Die Anmeldung über {name} hat nicht geklappt. Bitte noch einmal versuchen.",
+    "oidc.title": "Anmeldung über Pocket ID",
+    "oidc.intro": "Statt Benutzer und Passwort meldet man sich mit dem Passkey bei Pocket ID (oder einem anderen OpenID-Connect-Anbieter) an. Benutzer und Passwort bleiben immer möglich – so kommt man auch hinein, wenn der Anbieter einmal ausfällt.",
+    "oidc.on": "Einschalten",
+    "oidc.on.hint": "Die Anmeldeseite zeigt dann einen zweiten Knopf.",
+    "oidc.issuer": "Adresse des Anbieters",
+    "oidc.client": "Client-ID",
+    "oidc.secret": "Client-Secret",
+    "oidc.callback": "Rücksprungadresse",
+    "oidc.copy": "Kopieren",
+    "oidc.copied": "Kopiert.",
+    "oidc.callback.hint": "So beim Anbieter eintragen (in Pocket ID: Callback-URL des Clients).",
+    "oidc.name": "Text auf dem Knopf",
+    "oidc.name.hint": "„Mit … anmelden“.",
+    "oidc.create": "Neue Konten anlegen",
+    "oidc.create.hint": "Wer sich zum ersten Mal über den Anbieter anmeldet, bekommt ein einfaches Konto ohne Administratorrechte. Ein Konto mit gleichem Benutzernamen wird verknüpft. Aus: nur vorhandene Konten.",
+    "oidc.linked": "Verknüpft: {names}",
+    "oidc.linked.none": "Noch kein Konto verknüpft – das passiert bei der ersten Anmeldung über den Anbieter.",
+    "oidc.test": "Verbindung prüfen",
+    "oidc.test.ok": "Der Anbieter antwortet ({issuer}).",
+    "err.provider address must start with https://": "Die Adresse des Anbieters muss mit https:// beginnen.",
+    "err.provider address, client ID and secret are needed first": "Zum Einschalten braucht es Adresse, Client-ID und Secret.",
+    "err.provider unreachable": "Der Anbieter antwortet nicht.",
+    "err.provider refused": "Der Anbieter hat die Anfrage abgelehnt.",
+    "err.issuer mismatch": "Unter dieser Adresse antwortet kein passender Anbieter.",
+    "err.no provider address": "Bitte zuerst die Adresse des Anbieters eintragen.",
+    "usr.oidc": "Pocket ID",
     "sec.when": "Melden bei",
     "sec.n.ext": "jeder Anmeldung von außen",
     "sec.n.lock": "gesperrtem Konto nach Fehlversuchen",
@@ -1062,6 +1108,19 @@ const I18N = {
     "start.nopins": "Nothing pinned yet. Use the star on a document or the ⋯ menu in the list to pin it here.",
     "start.norecent": "No documents yet.",
     "start.changed": "changed {d}",
+    "sh.claim": "What would you like to know?",
+    "sh.ph.search": "Search …",
+    "sh.ph.ask": "Search or ask a question …",
+    "sh.go": "Go",
+    "sh.morning": "Good morning, {name}.",
+    "sh.day": "Hello, {name}.",
+    "sh.evening": "Good evening, {name}.",
+    "sh.hello": "Hello.",
+    "sh.docs": "documents",
+    "sh.inbox": "in the inbox",
+    "sh.pins": "pinned",
+    "start.areas": "Areas",
+    "start.area.n": "{n} documents",
     "ed.edit": "Edit",
     "ed.save": "Save",
     "ed.done": "Done",
@@ -1561,6 +1620,39 @@ const I18N = {
     "sec.url": "Topic address",
     "sec.token": "Access token",
     "sec.token.set": "saved – leave empty = unchanged",
+    "login.or": "or",
+    "login.oidc": "Sign in with {name}",
+    "login.oidc.unreachable": "{name} is not answering right now. Please sign in here with user and password.",
+    "login.oidc.noaccount": "There is no account for you here yet. Please ask the administrator.",
+    "login.oidc.denied": "Signing in with {name} was cancelled.",
+    "login.oidc.expired": "Signing in took too long. Please try again.",
+    "login.oidc.failed": "Signing in with {name} did not work. Please try again.",
+    "oidc.title": "Sign-in through Pocket ID",
+    "oidc.intro": "Instead of user and password, people sign in with their passkey at Pocket ID (or another OpenID Connect provider). User and password always keep working – so you get in even when the provider is down.",
+    "oidc.on": "Turn on",
+    "oidc.on.hint": "The sign-in page then shows a second button.",
+    "oidc.issuer": "Provider address",
+    "oidc.client": "Client ID",
+    "oidc.secret": "Client secret",
+    "oidc.callback": "Callback address",
+    "oidc.copy": "Copy",
+    "oidc.copied": "Copied.",
+    "oidc.callback.hint": "Enter this at the provider (in Pocket ID: the client's callback URL).",
+    "oidc.name": "Text on the button",
+    "oidc.name.hint": "“Sign in with …”.",
+    "oidc.create": "Create new accounts",
+    "oidc.create.hint": "Someone signing in through the provider for the first time gets a plain account without administrator rights. An account with the same user name is linked. Off: existing accounts only.",
+    "oidc.linked": "Linked: {names}",
+    "oidc.linked.none": "No account linked yet – that happens at the first sign-in through the provider.",
+    "oidc.test": "Check connection",
+    "oidc.test.ok": "The provider answers ({issuer}).",
+    "err.provider address must start with https://": "The provider address must start with https://.",
+    "err.provider address, client ID and secret are needed first": "Turning it on needs address, client ID and secret.",
+    "err.provider unreachable": "The provider does not answer.",
+    "err.provider refused": "The provider refused the request.",
+    "err.issuer mismatch": "No matching provider answers at this address.",
+    "err.no provider address": "Please enter the provider address first.",
+    "usr.oidc": "Pocket ID",
     "sec.when": "Notify on",
     "sec.n.ext": "every sign-in from outside",
     "sec.n.lock": "an account locked after failed attempts",
@@ -1775,6 +1867,14 @@ async function showLogin() {
   try { setup = await (await fetch('api/setup')).json(); } catch { /* keep the sign-in */ }
   $('login-form').hidden = setup.needed;
   $('setup-form').hidden = !setup.needed;
+  $('login-oidc').hidden = !setup.provider;
+  if (setup.provider) $('login-oidc-btn').textContent = t('login.oidc', { name: setup.provider });
+  const reason = new URLSearchParams(location.search).get('oidc');
+  if (reason) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    $('login-error').textContent = t('login.oidc.' + reason, { name: setup.provider || 'Pocket ID' });
+    $('login-error').hidden = false;
+  }
   if (setup.needed && !setup.home) {
     $('setup-error').textContent = t('setup.outside');
     $('setup-error').hidden = false;
@@ -2495,6 +2595,7 @@ async function loadStatus() {
     paintFristenButton();
     paintAiButtons();
     paintInboxCount(s.inbox);
+    if (!$('startpage').hidden) paintHero();
     const time = s.last_scan ? new Date(s.last_scan).toLocaleString(LANG, { dateStyle: 'short', timeStyle: 'short' }) : '–';
     const texts = s.texts && s.texts.done < s.texts.total ? ' · ' + t('status.texts', s.texts) : '';
     $('status').textContent = s.scanning && !s.last_scan
@@ -2533,6 +2634,7 @@ function route() {
   $('startpage').hidden = !start;
   $('trashpage').hidden = !trash;
   $('fristenpage').hidden = !fr;
+  $('btn-fristen').classList.toggle('is-active', !!fr);
   $('inboxpage').hidden = !inbox;
   $('pdfpage').hidden = !pdf;
   if (!pdf) closeReader();
@@ -2629,7 +2731,7 @@ async function loadUsers() {
       `<td class="fd-table__cell"><div class="doc-title">${esc(u.display_name || u.name)}</div><div class="doc-folder">${esc(u.name)}</div></td>` +
       `<td class="fd-table__cell"><span class="role-badge">${t(u.is_admin ? 'usr.adminrole' : 'usr.userrole')}</span></td>` +
       `<td class="fd-table__cell">${esc(areas)}</td>` +
-      `<td class="fd-table__cell"><span class="mfa-badge${u.totp ? '' : ' is-off'}">${t(u.totp ? 'usr.mfa.on' : 'usr.mfa.off')}</span></td>` +
+      `<td class="fd-table__cell"><span class="mfa-badge${u.totp ? '' : ' is-off'}">${t(u.totp ? 'usr.mfa.on' : 'usr.mfa.off')}</span>${u.oidc ? ` <span class="mfa-badge">${t('usr.oidc')}</span>` : ''}</td>` +
       `<td class="fd-table__cell usr-actions">` +
       `<button class="fd-button fd-button--transparent" data-act="edit">${t('btn.edit')}</button>` +
       (u.name === State.me.name ? '' : `<button class="fd-button fd-button--transparent fd-button--negative" data-act="del">${t('btn.delete')}</button>`) +
@@ -2842,6 +2944,18 @@ async function loadSecurity() {
   $('sec-n-ext').checked = security.notify_external_login;
   $('sec-n-lock').checked = security.notify_lockout;
   $('sec-n-2fa').checked = security.notify_2fa_changes;
+  $('oidc-on').checked = security.oidc_enabled;
+  $('oidc-issuer').value = security.oidc_issuer;
+  $('oidc-client').value = security.oidc_client_id;
+  $('oidc-secret').value = '';
+  $('oidc-secret').placeholder = security.has_oidc_secret ? t('sec.token.set') : '';
+  $('oidc-clear-secret').hidden = !security.has_oidc_secret;
+  $('oidc-callback').value = security.oidc_callback;
+  $('oidc-name').value = security.oidc_name;
+  $('oidc-create').checked = security.oidc_auto_create;
+  $('oidc-linked').textContent = security.oidc_linked.length
+    ? t('oidc.linked', { names: security.oidc_linked.join(', ') }) : t('oidc.linked.none');
+  $('oidc-msg').textContent = '';
   const without = security.without_2fa;
   $('sec-without').hidden = !without.length;
   $('sec-without').textContent = t('sec.without', { names: without.join(', ') });
@@ -2857,9 +2971,15 @@ async function saveSecurity(extra = {}) {
     notify_external_login: $('sec-n-ext').checked,
     notify_lockout: $('sec-n-lock').checked,
     notify_2fa_changes: $('sec-n-2fa').checked,
+    oidc_enabled: $('oidc-on').checked,
+    oidc_issuer: $('oidc-issuer').value.trim(),
+    oidc_client_id: $('oidc-client').value.trim(),
+    oidc_name: $('oidc-name').value.trim() || 'Pocket ID',
+    oidc_auto_create: $('oidc-create').checked,
     ...extra,
   };
   if ($('sec-token').value.trim()) body.ntfy_token = $('sec-token').value.trim();
+  if ($('oidc-secret').value.trim()) body.oidc_client_secret = $('oidc-secret').value.trim();
   await api('security', { method: 'PUT', body: JSON.stringify(body) });
   await loadSecurity();
 }
@@ -2868,10 +2988,28 @@ function initSecurity() {
   $('sec-form').addEventListener('submit', async ev => {
     ev.preventDefault();
     try { await saveSecurity(); setMsg($('sec-msg'), t('sec.saved'), true); }
-    catch (e) { setMsg($('sec-msg'), errText(e), false); }
+    catch (e) {
+      // say it where it happened; a refused switch goes back to how it is saved
+      const box = /provider/.test(e.message) ? $('oidc-msg') : $('sec-msg');
+      if (/provider/.test(e.message)) $('oidc-on').checked = security.oidc_enabled;
+      setMsg(box, errText(e), false);
+    }
   });
   $('sec-clear-token').addEventListener('click', async () => {
     try { await saveSecurity({ clear_ntfy_token: true }); } catch (e) { setMsg($('sec-msg'), errText(e), false); }
+  });
+  $('oidc-clear-secret').addEventListener('click', async () => {
+    try { await saveSecurity({ clear_oidc_secret: true, oidc_enabled: false }); } catch (e) { setMsg($('oidc-msg'), errText(e), false); }
+  });
+  $('oidc-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('oidc-callback').value); setMsg($('oidc-msg'), t('oidc.copied'), true); }
+    catch { $('oidc-callback').select(); }
+  });
+  $('oidc-test').addEventListener('click', async () => {
+    try {
+      const r = await api('security/oidc/test', { method: 'POST' });
+      setMsg($('oidc-msg'), t('oidc.test.ok', { issuer: r.issuer }), true);
+    } catch (e) { setMsg($('oidc-msg'), errText(e), false); }
   });
   $('sec-test').addEventListener('click', async () => {
     try {
@@ -3427,6 +3565,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     askArchive();
   });
   $('btn-ask').addEventListener('click', askArchive);
+  $('sh-form').addEventListener('submit', heroSearch);
   $('ask-close').addEventListener('click', closeAsk);
 
   $('chk-recursive').addEventListener('change', ev => {
@@ -4726,6 +4865,7 @@ function openDoc(doc) {
 function startCard(doc, withDate) {
   const card = document.createElement('div');
   card.className = 'start-card';
+  card.style.setProperty('--stripe', areaColor(doc.area));
   const place = [areaLabel(doc.area), ...(doc.folder ? doc.folder.split('/') : [])].join(' › ');
   const when = withDate && doc.changed ? t('start.changed', { d: formatDate(doc.changed.slice(0, 10)) }) : '';
   card.innerHTML =
@@ -4766,6 +4906,63 @@ async function loadStart() {
   list.innerHTML = '';
   recent.items.forEach(doc => list.appendChild(startCard(doc, true)));
   $('start-norecent').hidden = recent.items.length > 0;
+  paintHero();
+  paintStartAreas();
+}
+
+// the coloured head of the start page: date, greeting, one field for search and questions, a few numbers
+function paintHero() {
+  const now = new Date();
+  $('sh-date').textContent = now.toLocaleDateString(LANG, { weekday: 'long', day: 'numeric', month: 'long' });
+  const name = State.me ? String(State.me.display_name || State.me.name || '').trim().split(/\s+/)[0] : '';
+  const h = now.getHours();
+  $('sh-title').textContent = name ? t(h < 11 ? 'sh.morning' : h < 18 ? 'sh.day' : 'sh.evening', { name }) : t('sh.hello');
+  $('sh-q').placeholder = t(State.status && State.status.ask ? 'sh.ph.ask' : 'sh.ph.search');
+  const s = State.status;
+  const fmt = n => Number(n).toLocaleString(LANG);
+  const stats = [];
+  if (s && s.total != null) stats.push(`<a class="lk-stat" href="#/"><b>${fmt(s.total)}</b>${esc(t('sh.docs'))}</a>`);
+  if (s && s.inbox) stats.push(`<a class="lk-stat" href="#/eingang"><b>${fmt(s.inbox)}</b>${esc(t('sh.inbox'))}</a>`);
+  if (State.pins.length) stats.push(`<span class="lk-stat"><b>${fmt(State.pins.length)}</b>${esc(t('sh.pins'))}</span>`);
+  $('sh-stats').innerHTML = stats.join('');
+}
+
+// one tile per area: a click shows the archive of just that area
+function paintStartAreas() {
+  const box = $('start-areas');
+  box.innerHTML = '';
+  $('start-areasec').hidden = State.areas.length < 2;
+  for (const area of State.areas) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'lk-tile';
+    tile.style.setProperty('--tile', areaColor(area.name));
+    const label = areaLabel(area.name);
+    tile.innerHTML = `<span class="lk-tile__dot">${esc(label.slice(0, 1).toUpperCase())}</span>` +
+      `<span><b>${esc(label)}</b>` + (area.count != null ? `<small>${esc(t('start.area.n', { n: Number(area.count).toLocaleString(LANG) }))}</small>` : '') + `</span>`;
+    tile.addEventListener('click', () => {
+      State.active = new Set([area.name]);
+      store.set('areas', [...State.active]);
+      renderChips();
+      loadTree();
+      location.hash = '#/';
+      selectFolder('');
+    });
+    box.appendChild(tile);
+  }
+}
+
+function heroSearch(ev) {
+  ev.preventDefault();
+  const q = $('sh-q').value.trim();
+  if (!q) return;
+  $('sh-q').value = '';
+  location.hash = '#/';
+  $('search').value = q;
+  State.query = q;
+  paintAskButton();
+  loadDocs();
+  if (canAsk(q)) askArchive();
 }
 
 // ------------------------------------------------- document menu (⋯)
@@ -5330,7 +5527,7 @@ function renderHiddenFolders(list) {
 // stored), check and correct them, then "Übernehmen" stores them at the document in Ordnung!.
 const Vt = { area: '', folder: '', docs: [], id: '', spec: null };
 // The document that best describes a contract. A letter that names the folder's own provider
-// ("Apothekerversorgung" in the folder of that name) beats one from somewhere else – an exemption
+// ("Ärzteversorgung" in the folder of that name) beats one from somewhere else – an exemption
 // from the Deutsche Rentenversicherung lies there too, but is not this contract. Then the policy,
 // a membership confirmation, what changes or bills it; then the newest.
 const VT_KIND = [/versicherungsschein|police|vertragsbestätigung|auftragsbestätigung|vertragsübersicht/i, /mitgliedschaft|mitgliedsbescheinigung|nachtrag|vertrag|tarif/i,
@@ -6208,7 +6405,7 @@ async function drawMaps(codes) {
 }
 
 // ```ordnung shows the Aufstellung of a Mappe from Ordnung!, live, with the reader's own rights there:
-//   mappe: Führerschein Hanna
+//   mappe: Führerschein Lena
 //   filter: +Bezahlt            (optional: only documents with / -without this tag)
 //   spalten: leistung, betrag   (optional: these fields only, in this order)
 // A single line without "mappe:" is the Mappe's name. Wissen! asks Ordnung! on the server; the key

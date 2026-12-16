@@ -95,12 +95,15 @@ These variables only preset a fresh installation; once something is saved in the
 | `WISSEN_API_TOKEN` | *Settings → Connections* (taken over once) |
 | `WISSEN_OCR`, `WISSEN_OCR_LANG`, `WISSEN_OCR_MAX_PAGES`, `WISSEN_RESCAN_MINUTES`, `WISSEN_TEXT_WORKERS` | *Settings → System* |
 | `WISSEN_INTERNAL_NETWORKS` | *Settings → Security → Home network* |
+| `WISSEN_OIDC_ISSUER`, `WISSEN_OIDC_CLIENT_ID`, `WISSEN_OIDC_CLIENT_SECRET` | *Settings → Security → Sign-in through Pocket ID* |
 
 ### New versions
 
 Once a day Wissen! asks `version.worldgate.de` whether there is a new version. If there is, administrators see a button at the top with instructions for updating. Only the name of the app, the installed version and the kind of installation (e.g. Docker) are sent – no identifier, no documents, no names. Only daily totals are stored there, no IP addresses. Switch it off under *Settings → About*, or for good with `VERSIONSPRUEFUNG=0`.
 
 ### Signing in from outside
+
+**Sign-in through Pocket ID (or any OpenID Connect provider):** under *Settings → Security* enter the provider address, client ID and secret, and register the callback address shown there (`https://<host>/api/oidc/callback`) at the provider. An account with the same user name is linked; unknown people get a plain account without areas, or none if you turn that off. User name and password always keep working, so you still get in when the provider is down.
 
 Wissen! can tell whether a sign-in comes from the home network or from outside, also behind a reverse proxy. `X-Forwarded-For` only counts when the connection comes from a trusted proxy (`WISSEN_TRUSTED_PROXIES`, otherwise any address from a private range), and then the rightmost entry the visitor did not write themselves. Under *Settings → Security* access from outside can be limited to accounts with a second factor (authenticator app, plus ten one-time recovery codes). Sign-ins from outside, locked accounts and changes to the second factor can be reported through [ntfy](https://ntfy.sh).
 

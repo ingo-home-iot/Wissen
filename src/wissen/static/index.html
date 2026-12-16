@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="vendor/fundamental.css">
   <link rel="stylesheet" href="vendor/highlight/theme.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="look.css">
 </head>
 <body>
 
@@ -36,6 +37,10 @@
       </div>
       <p id="login-error" class="login__error" hidden data-i18n="login.error">Anmeldung fehlgeschlagen.</p>
       <button class="fd-button fd-button--emphasized" type="submit" data-i18n="login.submit">Anmelden</button>
+      <div id="login-oidc" class="login__oidc" hidden>
+        <span class="login__or" data-i18n="login.or">oder</span>
+        <a class="fd-button" id="login-oidc-btn" href="api/oidc/login"></a>
+      </div>
     </form>
     <form id="setup-form" class="login__card" hidden>
       <img src="icon.svg" alt="" class="login__logo">
@@ -197,6 +202,18 @@
     <!-- ============================== Page view ============================== -->
     <!-- ============================== Start page ============================== -->
     <div id="startpage" class="startpage" hidden>
+      <header class="lk-hero">
+        <div class="lk-hero__in">
+          <div id="sh-date" class="lk-hero__date"></div>
+          <h1 id="sh-title" class="lk-hero__title"></h1>
+          <p class="lk-hero__claim" data-i18n="sh.claim">Was möchtest du wissen?</p>
+          <form id="sh-form" class="lk-ask" role="search">
+            <input id="sh-q" class="lk-ask__in" type="search" autocomplete="off" data-i18n-placeholder="sh.ph.search" placeholder="Suchen …">
+            <button class="lk-ask__btn" type="submit" data-i18n-title="sh.go" title="Los">&#8594;</button>
+          </form>
+          <div id="sh-stats" class="lk-stats"></div>
+        </div>
+      </header>
       <div class="start-inner">
         <section class="start-section">
           <div class="start-head">
@@ -215,6 +232,12 @@
           </div>
           <div id="start-recent" class="start-recent"></div>
           <p id="start-norecent" class="start-hint" hidden data-i18n="start.norecent"></p>
+        </section>
+        <section id="start-areasec" class="start-section" hidden>
+          <div class="start-head">
+            <h2 class="fd-title fd-title--h4" data-i18n="start.areas">Bereiche</h2>
+          </div>
+          <div id="start-areas" class="lk-tiles"></div>
         </section>
       </div>
     </div>
@@ -847,6 +870,54 @@
               <label class="fd-form-label" for="sec-int" data-i18n="sec.int">Zweiten Faktor auch im Heimnetz verlangen</label>
               <div class="set-field"><input type="checkbox" id="sec-int"></div>
               <p class="set-hint" data-i18n="sec.int.hint">Sonst reicht zu Hause das Passwort. Von außen fragt Wissen! immer nach dem Code, wenn ein Konto einen zweiten Faktor hat.</p>
+            </div>
+
+            <div class="set-sub">
+              <h4 class="fd-title fd-title--h5 set-subtitle" data-i18n="oidc.title">Anmeldung über Pocket ID</h4>
+              <p class="set-intro" data-i18n="oidc.intro">Statt Benutzer und Passwort meldet man sich mit dem Passkey bei Pocket ID (oder einem anderen OpenID-Connect-Anbieter) an. Benutzer und Passwort bleiben immer möglich – so kommt man auch hinein, wenn der Anbieter einmal ausfällt.</p>
+              <div class="set-row set-row--check">
+                <label class="fd-form-label" for="oidc-on" data-i18n="oidc.on">Einschalten</label>
+                <div class="set-field"><input type="checkbox" id="oidc-on"></div>
+                <p class="set-hint" data-i18n="oidc.on.hint">Die Anmeldeseite zeigt dann einen zweiten Knopf.</p>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="oidc-issuer" data-i18n="oidc.issuer">Adresse des Anbieters</label>
+                <div class="set-field"><input class="fd-input set-wide" id="oidc-issuer" placeholder="https://id.example.org" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="oidc-client" data-i18n="oidc.client">Client-ID</label>
+                <div class="set-field"><input class="fd-input set-wide" id="oidc-client" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="oidc-secret" data-i18n="oidc.secret">Client-Secret</label>
+                <div class="set-field inline">
+                  <input class="fd-input masked set-wide" id="oidc-secret" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-bwignore="true" data-1p-ignore="true" data-lpignore="true" data-form-type="other">
+                  <button id="oidc-clear-secret" class="fd-button fd-button--transparent" type="button" data-i18n="ai.clearkey">Entfernen</button>
+                </div>
+              </div>
+              <div class="set-row">
+                <span class="fd-form-label" data-i18n="oidc.callback">Rücksprungadresse</span>
+                <div class="set-field inline">
+                  <input class="fd-input set-wide" id="oidc-callback" readonly data-nosave>
+                  <button id="oidc-copy" class="fd-button fd-button--transparent" type="button" data-i18n="oidc.copy">Kopieren</button>
+                </div>
+                <p class="set-hint" data-i18n="oidc.callback.hint">So beim Anbieter eintragen (in Pocket ID: Callback-URL des Clients).</p>
+              </div>
+              <div class="set-row">
+                <label class="fd-form-label" for="oidc-name" data-i18n="oidc.name">Text auf dem Knopf</label>
+                <div class="set-field"><input class="fd-input" id="oidc-name" placeholder="Pocket ID" autocomplete="off"></div>
+                <p class="set-hint" data-i18n="oidc.name.hint">„Mit … anmelden“.</p>
+              </div>
+              <div class="set-row set-row--check">
+                <label class="fd-form-label" for="oidc-create" data-i18n="oidc.create">Neue Konten anlegen</label>
+                <div class="set-field"><input type="checkbox" id="oidc-create"></div>
+                <p class="set-hint" data-i18n="oidc.create.hint">Wer sich zum ersten Mal über den Anbieter anmeldet, bekommt ein einfaches Konto ohne Administratorrechte. Ein Konto mit gleichem Benutzernamen wird verknüpft. Aus: nur vorhandene Konten.</p>
+              </div>
+              <p id="oidc-linked" class="set-hint"></p>
+              <div class="set-actions">
+                <button id="oidc-test" class="fd-button" type="button" data-i18n="oidc.test">Verbindung prüfen</button>
+                <span id="oidc-msg" class="form-msg" role="status"></span>
+              </div>
             </div>
 
             <div class="set-sub">

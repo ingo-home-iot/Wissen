@@ -93,12 +93,15 @@ Diese Variablen gelten nur als Vorgabe für eine frische Installation; sobald in
 | `WISSEN_API_TOKEN` | *Einstellungen → Verbindungen* (wird einmal übernommen) |
 | `WISSEN_OCR`, `WISSEN_OCR_LANG`, `WISSEN_OCR_MAX_PAGES`, `WISSEN_RESCAN_MINUTES`, `WISSEN_TEXT_WORKERS` | *Einstellungen → System* |
 | `WISSEN_INTERNAL_NETWORKS` | *Einstellungen → Sicherheit → Heimnetz* |
+| `WISSEN_OIDC_ISSUER`, `WISSEN_OIDC_CLIENT_ID`, `WISSEN_OIDC_CLIENT_SECRET` | *Einstellungen → Sicherheit → Anmeldung über Pocket ID* |
 
 ### Neue Versionen
 
 Einmal am Tag fragt Wissen! bei `version.worldgate.de`, ob es eine neue Version gibt. Gibt es eine, sehen Admins oben einen Knopf mit Anleitung zum Aktualisieren. Übertragen werden dabei nur der Name der App, die installierte Version und die Installationsart (z. B. Docker), keine Kennung, keine Dokumente und keine Namen. Gespeichert werden dort nur Tagessummen, keine IP-Adressen. Abschalten lässt sich das unter *Einstellungen → Über* oder dauerhaft mit `VERSIONSPRUEFUNG=0`.
 
 ### Anmeldung von außen
+
+**Anmeldung über Pocket ID (oder einen anderen OpenID-Connect-Anbieter):** unter *Einstellungen → Sicherheit* Adresse, Client-ID und Secret eintragen und die dort angezeigte Rücksprungadresse (`https://<host>/api/oidc/callback`) beim Anbieter hinterlegen. Ein Konto mit gleichem Benutzernamen wird verknüpft; Unbekannte bekommen ein einfaches Konto ohne Bereiche oder – abschaltbar – gar keins. Benutzer und Passwort gehen immer weiter, so kommt man auch hinein, wenn der Anbieter ausfällt.
 
 Wissen! erkennt, ob eine Anmeldung aus dem Heimnetz oder von außen kommt, auch hinter einem Reverse Proxy. `X-Forwarded-For` zählt dabei nur, wenn die Verbindung von einem vertrauenswürdigen Proxy kommt (`WISSEN_TRUSTED_PROXIES`, sonst jede Adresse aus einem privaten Netz), und dann der rechte Eintrag, den nicht der Besucher selbst geschrieben hat. Unter *Einstellungen → Sicherheit* lässt sich der Zugang von außen auf Konten mit zweitem Faktor beschränken (Authenticator-App, dazu zehn einmalige Wiederherstellungscodes). Anmeldungen von außen, gesperrte Konten und Änderungen am zweiten Faktor meldet Wissen! auf Wunsch über [ntfy](https://ntfy.sh).
 

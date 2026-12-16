@@ -40,6 +40,10 @@ body {
 .login__logo { width: 4.5rem; height: 4.5rem; align-self: center; }
 .login__card h1 { text-align: center; margin: 0 0 1rem; }
 .login__card .fd-button { margin-top: 1rem; }
+.login__oidc { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.login__oidc[hidden] { display: none; }
+.login__oidc .fd-button { margin-top: 0; justify-content: center; text-decoration: none; }
+.login__or { text-align: center; font-size: 0.875rem; opacity: 0.7; }
 .login__error { color: var(--sapNegativeTextColor, #aa0808); margin: 0.5rem 0 0; }
 
 /* ----- App frame ----- */
@@ -709,8 +713,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .startpage { flex: 1; min-height: 0; overflow: auto; }
 .start-inner { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; box-sizing: border-box; }
 .start-section { margin-bottom: 2rem; }
-.start-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; }
-.start-head h2 { margin: 0; }
+.start-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; margin-bottom: 0.75rem; }
+.start-head h2 { margin: 0; flex-shrink: 0; }
 .start-all { margin-left: auto; color: var(--sapLinkColor, #0064d9); text-decoration: none; font-size: 0.875rem; }
 .start-all:hover { text-decoration: underline; }
 .start-hint { color: var(--sapContent_LabelColor, #556b82); font-size: 0.875rem; max-width: 40rem; }
